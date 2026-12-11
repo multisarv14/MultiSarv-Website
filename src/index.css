@@ -105,3 +105,12 @@ body {
 .animate-pulse-slow {
   animation: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* Contrast: the mid-grey utilities are too faint on the white page background in the
+   light scheme, so darken them there. Dark-background sections use slate-300 and up. */
+@media not (prefers-color-scheme: dark) {
+  :root {
+    --color-slate-400: #566b83;
+    --color-slate-500: #44576c;
+  }
+}

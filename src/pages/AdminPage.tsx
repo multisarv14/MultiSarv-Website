@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { AlertCircle, Lock, Mail, RefreshCw, Search, Shield, Sliders, Trash2 } from "lucide-react";
 import { useAdmin } from "../hooks/useAdmin";
-import { PRODUCTS } from "../data/master-data";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
 import type { Lead } from "../types";
@@ -32,6 +31,12 @@ export default function AdminPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [productFilter, setProductFilter] = useState("all");
+
+  // Product filter options come from the leads themselves, so no product list is bundled.
+  const leadProducts = useMemo(
+    () => Array.from(new Set(leads.map((l) => l.product).filter(Boolean))).sort(),
+    [leads]
+  );
 
   const filteredLeads = useMemo(() => {
     const term = search.toLowerCase();
@@ -208,8 +213,8 @@ export default function AdminPage() {
                 className="w-full bg-white dark:bg-slate-900 border border-slate-100/80 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300"
               >
                 <option value="all">All products</option>
-                {PRODUCTS.map((p) => (
-                  <option key={p.id} value={p.name}>{p.name}</option>
+                {leadProducts.map((name) => (
+                  <option key={name} value={name}>{name}</option>
                 ))}
               </select>
             </div>

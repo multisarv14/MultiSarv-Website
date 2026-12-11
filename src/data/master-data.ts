@@ -8,7 +8,9 @@ import logoRealtyConnect from "../assets/images/logo-realtyconnect.webp";
 import logoOnlineSarv from "../assets/images/logo-onlinesarv.webp";
 import logoDomainLink from "../assets/images/logo-domainlink.webp";
 
-import { ProductDetails, ServiceDetail } from "../types";
+// Product data is kept only for the per-product privacy policy pages
+// (/privacy/:id) that published apps link to. Products are not shown on the site.
+import { ProductDetails } from "../types";
 
 export const ALL_PRODUCTS: ProductDetails[] = [
   {
@@ -350,112 +352,6 @@ export const ALL_PRODUCTS: ProductDetails[] = [
   }
 ];
 
-// Active products shown in main catalog (subset of ALL_PRODUCTS)
-export const PRODUCTS: ProductDetails[] = ALL_PRODUCTS.filter(p =>
-  ["realtyconnect", "noai", "onlinesarv", "garageguru", "cookiq", "tubeiq", "domainlink", "societysarv"].includes(p.id)
-);
-
-// Product categories
-export const PRODUCT_CATEGORIES = [
-  {
-    slug: "real-estate",
-    name: "Real Estate",
-    description: "Property management, broker networks, and housing society platforms",
-    productIds: ["realtysarv", "societysarv", "realtyconnect"]
-  },
-  {
-    slug: "business-saas",
-    name: "Business SaaS",
-    description: "HR, Finance, and operations tools for growing enterprises",
-    productIds: ["hrsarv", "finsarv", "onlinesarv"]
-  },
-  {
-    slug: "consumer-apps",
-    name: "Consumer Apps",
-    description: "Mobile-first apps for everyday consumers",
-    productIds: ["cookiq", "tubeiq", "garageguru"]
-  },
-  {
-    slug: "education-health",
-    name: "Education & Health",
-    description: "Smart solutions for schools, institutes, and healthcare providers",
-    productIds: ["edusarv", "healthsarv"]
-  },
-  {
-    slug: "tech-tools",
-    name: "Tech Tools",
-    description: "Developer and business infrastructure tools",
-    productIds: ["domainlink", "noai"]
-  }
-];
-
-export const SERVICES: ServiceDetail[] = [
-  {
-    id: "soft-dev",
-    name: "Custom Software Development",
-    shortDesc: "Enterprise custom architectures designed for rapid scaling and heavy workloads.",
-    icon: "Code",
-    features: ["Custom API Integrations", "Domain-driven architecture", "Microservices framework"],
-    techStack: ["React", "TypeScript", "Node.js", "Firebase", "Go"]
-  },
-  {
-    id: "mobile-apps",
-    name: "Mobile App Development",
-    shortDesc: "Native Android & iOS performance built on gorgeous responsive layout frameworks.",
-    icon: "Activity",
-    features: ["Cross-platform Flutter specs", "Offline-first capability", "Real-time background sync"],
-    techStack: ["Flutter", "Dart", "Firebase Cloud Messaging"]
-  },
-  {
-    id: "crm-custom",
-    name: "CRM Development",
-    shortDesc: "Tailored customer tracking boards mapping key workflows for dynamic sales hubs.",
-    icon: "Layers",
-    features: ["Inter-system webhook push", "KPI score tracker", "Instant lead validation alerts"],
-    techStack: ["Tailwind", "REST API", "Cloud Functions"]
-  },
-  {
-    id: "ai-integrate",
-    name: "AI Integration",
-    shortDesc: "Embed intelligent LLM classifiers directly inside your operational flows.",
-    icon: "Bot",
-    features: ["Gemini model embed", "Custom prompt engineering", "RAG-based knowledge feed"],
-    techStack: ["Google Gemini", "Vertex AI", "LangChain"]
-  },
-  {
-    id: "biz-auto",
-    name: "Business Automation",
-    shortDesc: "Map your business rules into automated workflows that trigger on key data events.",
-    icon: "Sliders",
-    features: ["Rule-based event triggers", "Cloud Functions pipelines", "Cron-based task schedulers"],
-    techStack: ["Firebase Cloud Functions", "Pub/Sub", "Scheduler"]
-  },
-  {
-    id: "saas-launch",
-    name: "SaaS Development",
-    shortDesc: "Full-stack product engineering services from concept to commercial deployment.",
-    icon: "Globe",
-    features: ["SaaS billing integrations", "Multi-tenant architecture", "Role-based user seats"],
-    techStack: ["React", "Firebase", "Stripe API"]
-  },
-  {
-    id: "digi-transform",
-    name: "Digital Transformation",
-    shortDesc: "Migrate legacy data stacks to serverless cloud paradigms safely and efficiently.",
-    icon: "Briefcase",
-    features: ["Legacy system audit", "Incremental migration design", "Data validation checklists"],
-    techStack: ["Cloud Migration", "ETL Pipelines", "Firebase"]
-  },
-  {
-    id: "cloud-solutions",
-    name: "Cloud Solutions",
-    shortDesc: "Configure multi-zone Google Cloud environments with automated backups and uptime guarantees.",
-    icon: "Shield",
-    features: ["Multi-zone auto-scaling", "Automated backup jobs", "Live SLA monitoring"],
-    techStack: ["GCP", "Cloud Run", "Firebase Hosting"]
-  }
-];
-
 // Per-product privacy policy content
 export interface ProductPrivacyInfo {
   dataCollected: string[];
@@ -642,66 +538,3 @@ export const PRODUCT_PRIVACY_DATA: Record<string, ProductPrivacyInfo> = {
     specificNote: "NOAI connects people with verified workers. All identity documents submitted for verification are encrypted and accessible only to authorized compliance reviewers."
   }
 };
-
-// Case studies data
-export interface CaseStudy {
-  id: string;
-  client: string;
-  industry: string;
-  product: string;
-  challenge: string;
-  solution: string;
-  results: string[];
-  testimonial?: string;
-  testimonialAuthor?: string;
-  testimonialRole?: string;
-}
-
-export const CASE_STUDIES: CaseStudy[] = [
-  {
-    id: "singhal-builders",
-    client: "Singhal Builders Ltd.",
-    industry: "Real Estate",
-    product: "RealtyConnect",
-    challenge: "Managing 50+ independent brokers across Mumbai with no unified dashboard, leading to missed leads and commission disputes.",
-    solution: "Deployed RealtyConnect with verified broker identity validation, commission escrow logs, and real-time property matching.",
-    results: ["45% increase in lead conversions", "Zero commission disputes in 6 months", "50+ brokers onboarded in 2 weeks"],
-    testimonial: "Deploying RealtyConnect for our broker pipelines across Mumbai completely transformed client operations. Real-time notifications keep brokers aligned instantly.",
-    testimonialAuthor: "Akash Singhal",
-    testimonialRole: "Director of CRM, Singhal Builders Ltd."
-  },
-  {
-    id: "orchid-hills",
-    client: "Orchid Hills Heights",
-    industry: "Housing Society",
-    product: "SocietySarv",
-    challenge: "Manual maintenance billing, paper-based visitor logs, and no way to send community notices quickly.",
-    solution: "Implemented SocietySarv with digital billing, gate entry logs, UPI-based maintenance collection, and circular notice broadcasting.",
-    results: ["99% timely maintenance collections", "Visitor gate processing under 15 seconds", "100% digital billing with UPI integration"],
-    testimonial: "The zero-trust Firebase rules security layer on SocietySarv gave our housing society residents complete confidence in payment pathways.",
-    testimonialAuthor: "Commander V. K. Rao (Retd)",
-    testimonialRole: "President, Orchid Hills Heights"
-  },
-  {
-    id: "nair-diagnostic",
-    client: "Nair Diagnostic Center",
-    industry: "Healthcare",
-    product: "HealthSarv",
-    challenge: "Overcrowded OPD queues, paper-based prescription records, and no real-time pharmacy billing system.",
-    solution: "Deployed HealthSarv with digital OPD queue management, encrypted EHR records, and integrated pharmacy invoicing.",
-    results: ["Patient wait times reduced below 15 minutes", "100% digital prescription records", "Zero paper prescription tracking"],
-    testimonialAuthor: "Dr. Priyesha Nair",
-    testimonialRole: "Director, Nair Diagnostic Center"
-  },
-  {
-    id: "raut-enterprises",
-    client: "Raut Enterprises",
-    industry: "Business",
-    product: "HRSarv",
-    challenge: "Tracking attendance of 200+ field employees spread across multiple locations with frequent payroll errors.",
-    solution: "Integrated HRSarv with GPS geo-fenced check-ins, automated payroll processing, and self-service employee portal.",
-    results: ["Zero attendance leakage", "Payroll processing time cut from 3 days to 2 hours", "200+ employees onboarded seamlessly"],
-    testimonialAuthor: "Sanjay Raut",
-    testimonialRole: "Managing Director, Raut Enterprises"
-  }
-];

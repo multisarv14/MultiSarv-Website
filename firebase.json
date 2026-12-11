@@ -10,7 +10,14 @@
     "trailingSlash": false,
     "redirects": [
       { "source": "/sarvai", "destination": "/contact", "type": 301 },
-      { "source": "/sandbox", "destination": "/contact", "type": 301 }
+      { "source": "/sandbox", "destination": "/contact", "type": 301 },
+      { "source": "/products", "destination": "/", "type": 301 },
+      { "source": "/products/**", "destination": "/", "type": 301 },
+      { "source": "/pricing", "destination": "/", "type": 301 },
+      { "source": "/case-studies", "destination": "/", "type": 301 }
+    ],
+    "rewrites": [
+      { "source": "/blogs/**", "destination": "/blogs.html" }
     ],
     "headers": [
       {

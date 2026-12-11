@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import {
   Code, Activity, Layers, Bot, Sliders, Globe, Briefcase, Shield, Check, ChevronRight, ArrowRight
 } from "lucide-react";
-import { SERVICES } from "../data/master-data";
+import { SERVICES } from "../data/services";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
 
@@ -29,10 +29,10 @@ export default function ServicesPage() {
 
       {/* Header */}
       <div className="text-center space-y-3">
-        <span className="text-blue-600 dark:text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">Solutions Engineering</span>
-        <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-950 dark:text-white">Expert Custom Enterprise Workloads</h1>
+        <span className="text-blue-600 dark:text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">Our Services</span>
+        <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-950 dark:text-white">Software built around your business</h1>
         <p className="max-w-xl mx-auto text-sm text-slate-500 leading-relaxed font-sans">
-          We craft serverless pipelines that synchronize smoothly with your on-site networks under strict deterministic zero-trust Firebase credentials.
+          From the first idea to a live system, we design, build and support software that connects smoothly with the tools you already use.
         </p>
       </div>
 
@@ -53,10 +53,10 @@ export default function ServicesPage() {
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">{serv.shortDesc}</p>
               </div>
               <div className="space-y-1.5 pt-2">
-                <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">Deliverables Included</span>
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400">What you get</span>
                 <ul className="space-y-1">
                   {serv.features.map((feat, idx) => (
-                    <li key={idx} className="text-[11px] text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                    <li key={idx} className="text-xs text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                       <span className="truncate">{feat}</span>
                     </li>
@@ -67,7 +67,7 @@ export default function ServicesPage() {
             <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
               <div className="flex flex-wrap gap-1">
                 {serv.techStack.map((tech, idx) => (
-                  <span key={idx} className="bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 text-[9px] font-mono px-2 py-0.5 rounded leading-none">
+                  <span key={idx} className="bg-slate-100 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 text-xs font-mono px-2 py-1 rounded leading-none">
                     {tech}
                   </span>
                 ))}
@@ -90,9 +90,9 @@ export default function ServicesPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {[
             { step: "01", title: "Discovery & Audit", desc: "We analyze your existing systems, workflows, and technical constraints to create a precise solution blueprint." },
-            { step: "02", title: "Architecture Design", desc: "Our architects design serverless Firebase schemas, API layers, and security rule configurations." },
-            { step: "03", title: "Agile Development", desc: "Iterative sprints with weekly demos, Firebase CI/CD deployments, and continuous feedback loops." },
-            { step: "04", title: "Launch & Support", desc: "Production deployment on Firebase Hosting with 24/7 monitoring, uptime SLAs, and dedicated account management." },
+            { step: "02", title: "Solution Design", desc: "We plan the system structure, data model and security so it is ready to grow." },
+            { step: "03", title: "Agile Development", desc: "We build in short cycles with regular demos, so you see progress and can give feedback early." },
+            { step: "04", title: "Launch & Support", desc: "We take your system live, monitor it, and stay available for fixes and improvements." },
           ].map((step, i) => (
             <div key={i} className="space-y-3">
               <div className="text-4xl font-display font-extrabold text-blue-100 dark:text-blue-950/60">{step.step}</div>

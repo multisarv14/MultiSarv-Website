@@ -1,13 +1,11 @@
 import React, { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import logoMultiSarv from "../../assets/images/logo-multisarv.webp";
+import Logo from "../Logo";
 
 const NAV_ITEMS = [
   { path: "/", label: "Home" },
-  { path: "/products", label: "Products" },
   { path: "/services", label: "Services" },
-  { path: "/pricing", label: "Pricing" },
   { path: "/about", label: "About" },
   { path: "/blogs", label: "Blogs" },
   { path: "/contact", label: "Contact Us" },
@@ -24,19 +22,12 @@ export default function Header() {
 
   return (
     <header id="main-nav" className="sticky top-0 bg-slate-950/95 backdrop-blur-md border-b border-slate-800/80 z-40 transition-colors">
-      <div className="max-w-7xl mx-auto ps-1 pe-4 sm:ps-3 sm:pe-6 lg:ps-4 lg:pe-8 h-18 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto ps-1 pe-4 sm:ps-3 sm:pe-6 lg:ps-4 lg:pe-8 h-20 flex items-center justify-between">
 
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
-          <img
-            src={logoMultiSarv}
-            alt="MultiSarv Logo"
-            width={40}
-            height={40}
-            className="w-10 h-10 rounded-xl object-cover bg-white border border-slate-200/50 shadow-md shadow-cyan-500/10 select-none"
-            referrerPolicy="no-referrer"
-          />
-          <div className="font-display font-bold text-lg leading-tight tracking-wide bg-gradient-to-r from-blue-400 via-cyan-400 to-orange-400 bg-clip-text text-transparent whitespace-nowrap">
+        <Link to="/" className="flex items-center gap-3 flex-shrink-0" aria-label="MultiSarv home">
+          <Logo className="w-14 h-14 sm:w-16 sm:h-16 shrink-0 drop-shadow-lg" />
+          <div className="font-display font-bold text-xl sm:text-2xl leading-tight tracking-wide bg-gradient-to-r from-blue-400 via-cyan-400 to-orange-400 bg-clip-text text-transparent whitespace-nowrap">
             MultiSarv
           </div>
         </Link>

@@ -1,40 +1,83 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  Sparkles, ArrowRight, Building, Shield, Users, TrendingUp,
-  Award, HeartPulse, Briefcase, Globe, Database, Wrench, Utensils, Tv,
-  Code, Activity, Layers, ChevronRight
+  ArrowRight, Building, Users, HeartPulse, GraduationCap, ShoppingBag, Landmark,
+  Code, Activity, Layers, ShieldCheck, Headphones, Rocket, Cloud, Smartphone, BarChart3
 } from "lucide-react";
-import { ALL_PRODUCTS, PRODUCTS, SERVICES } from "../data/master-data";
+import { SERVICES } from "../data/services";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
 
-function ProductIcon({ id }: { id: string }) {
-  const iconMap: Record<string, React.ReactNode> = {
-    realtysarv: <Building className="w-5 h-5" />,
-    societysarv: <Shield className="w-5 h-5" />,
-    hrsarv: <Users className="w-5 h-5" />,
-    finsarv: <TrendingUp className="w-5 h-5" />,
-    edusarv: <Award className="w-5 h-5" />,
-    healthsarv: <HeartPulse className="w-5 h-5" />,
-    realtyconnect: <Briefcase className="w-5 h-5" />,
-    onlinesarv: <Globe className="w-5 h-5" />,
-    domainlink: <Database className="w-5 h-5" />,
-    garageguru: <Wrench className="w-5 h-5" />,
-    cookiq: <Utensils className="w-5 h-5" />,
-    tubeiq: <Tv className="w-5 h-5" />,
-    noai: <Users className="w-5 h-5" />,
-  };
-  return <>{iconMap[id] || <Building className="w-5 h-5" />}</>;
-}
+const INDUSTRIES = [
+  { name: "Real Estate", desc: "Property, broker and customer management.", icon: Building },
+  { name: "Housing Societies", desc: "Billing, notices and resident communication.", icon: Users },
+  { name: "Healthcare", desc: "Appointments, records and billing workflows.", icon: HeartPulse },
+  { name: "Education", desc: "Admissions, fees and parent communication.", icon: GraduationCap },
+  { name: "Retail & Services", desc: "Orders, inventory and customer follow-up.", icon: ShoppingBag },
+  { name: "Finance & Accounting", desc: "Invoicing, ledgers and compliance reports.", icon: Landmark },
+];
+
+const STRENGTHS = [
+  { title: "Built around your process", desc: "We start from how your team works today, then design software that fits it.", icon: Rocket },
+  { title: "Secure by design", desc: "Access control and data protection are part of every project from day one.", icon: ShieldCheck },
+  { title: "Reliable cloud hosting", desc: "Modern cloud infrastructure with backups and monitoring.", icon: Cloud },
+  { title: "Clear communication", desc: "A named contact, regular updates and a practical plan at every step.", icon: Headphones },
+];
 
 function ServiceIconComp({ icon }: { icon: string }) {
   const map: Record<string, React.ReactNode> = {
-    Code: <Code className="w-5 h-5" />,
-    Activity: <Activity className="w-5 h-5" />,
-    Layers: <Layers className="w-5 h-5" />,
+    Code: <Code className="w-6 h-6" />,
+    Activity: <Activity className="w-6 h-6" />,
+    Layers: <Layers className="w-6 h-6" />,
   };
-  return <>{map[icon] || <Code className="w-5 h-5" />}</>;
+  return <>{map[icon] || <Code className="w-6 h-6" />}</>;
+}
+
+// Decorative hero illustration: an abstract app dashboard with a phone preview.
+function HeroVisual() {
+  return (
+    <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
+      <div className="absolute -inset-6 bg-gradient-to-tr from-blue-600/30 via-cyan-500/10 to-orange-500/20 blur-3xl rounded-full" />
+      <div className="relative rounded-2xl border border-slate-700 bg-slate-900/90 shadow-2xl shadow-blue-900/30 overflow-hidden">
+        <div className="flex items-center gap-1.5 px-4 py-3 border-b border-slate-800 bg-slate-900">
+          <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/80" />
+          <span className="ms-3 h-2 w-32 rounded bg-slate-700" />
+        </div>
+        <div className="p-5 grid grid-cols-3 gap-3">
+          {[
+            { icon: BarChart3, tone: "text-cyan-400" },
+            { icon: Users, tone: "text-orange-400" },
+            { icon: Cloud, tone: "text-blue-400" },
+          ].map(({ icon: Icon, tone }, i) => (
+            <div key={i} className="rounded-xl bg-slate-800/70 border border-slate-700/60 p-3 space-y-3">
+              <Icon className={`w-5 h-5 ${tone}`} />
+              <div className="h-2 w-3/4 rounded bg-slate-600" />
+              <div className="h-2 w-1/2 rounded bg-slate-700" />
+            </div>
+          ))}
+          <div className="col-span-3 rounded-xl bg-slate-800/70 border border-slate-700/60 p-4">
+            <div className="flex items-end gap-2 h-28">
+              {[40, 62, 48, 80, 58, 92, 70, 100].map((h, i) => (
+                <div
+                  key={i}
+                  style={{ height: `${h}%` }}
+                  className="flex-1 rounded-t bg-gradient-to-t from-blue-600 via-cyan-500 to-cyan-300"
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute -bottom-6 -end-2 sm:-end-6 w-24 sm:w-28 rounded-2xl border border-slate-700 bg-slate-900 shadow-xl p-3 space-y-2">
+        <Smartphone className="w-5 h-5 text-orange-400" />
+        <div className="h-2 w-full rounded bg-slate-600" />
+        <div className="h-2 w-2/3 rounded bg-slate-700" />
+        <div className="h-8 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500" />
+      </div>
+    </div>
+  );
 }
 
 export default function HomePage() {
@@ -43,156 +86,86 @@ export default function HomePage() {
   return (
     <div>
       {/* HERO */}
-      <section id="hero-banner" className="relative overflow-hidden bg-slate-950 text-white min-h-[500px] md:min-h-[550px] flex items-center justify-center py-16 px-4">
-        <div className="absolute top-1/4 start-1/4 -translate-y-1/2 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
-        <div className="absolute bottom-1/4 end-1/4 translate-y-1/2 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
-        <div className="max-w-5xl mx-auto text-center relative z-10 space-y-6">
-          <div className="inline-flex items-center gap-2 bg-slate-900 border border-slate-800 px-3.5 py-1.5 rounded-full text-xs font-semibold text-cyan-400 tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-orange-400" />
-            <span>Premium Enterprise ERP & SaaS Suite for Growing Businesses</span>
+      <section id="hero-banner" className="relative overflow-hidden bg-slate-950 text-white py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
+        <div className="absolute top-0 start-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 end-0 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-12 items-center">
+          <div className="space-y-6 text-center lg:text-start">
+            <span className="inline-block bg-slate-900 border border-slate-700 px-4 py-1.5 rounded-full text-sm font-semibold text-cyan-300">
+              Software company · Pune, India
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight">
+              Software that helps your business{" "}
+              <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-orange-400 bg-clip-text text-transparent">run better</span>
+            </h1>
+            <p className="max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-slate-300 leading-relaxed font-sans">
+              MultiSarv designs and builds custom software, mobile apps and cloud solutions for growing businesses across India.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-2">
+              <Link
+                to="/contact"
+                className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 transition-all text-white"
+              >
+                <span>Talk to Our Team</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/services"
+                className="w-full sm:w-auto bg-slate-900/80 border border-slate-600 hover:border-slate-400 px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-all text-slate-100"
+              >
+                <span>Our Services</span>
+              </Link>
+            </div>
+            <p className="text-sm text-slate-300 font-display tracking-wide">Innovate. Integrate. Inspire.</p>
           </div>
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold tracking-tight leading-tight bg-gradient-to-r from-blue-400 via-cyan-400 to-orange-400 bg-clip-text text-transparent">
-            MultiSarv
-          </h1>
-          <p className="text-lg sm:text-2xl md:text-3xl font-display font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-orange-400 bg-clip-text text-transparent tracking-wide">
-            Innovate. Integrate. Inspire.
-          </p>
-          <p className="max-w-2xl mx-auto text-sm sm:text-base text-slate-400 leading-relaxed font-sans">
-            We engineer secure, low-latency SaaS applications designed for scale. Powering Real Estate (RealtyConnect), Smart Housing (SocietySarv), medical records, payroll ledgers, and secure CRM pipelines across India.
-          </p>
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
-            <Link
-              to="/products"
-              className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 transition-all text-white"
-            >
-              <span>Explore {PRODUCTS.length} Products</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/contact"
-              className="w-full sm:w-auto bg-slate-900/80 border border-slate-800 hover:border-slate-700 px-8 py-3.5 rounded-xl font-bold uppercase tracking-wider text-xs flex items-center justify-center gap-2 transition-all text-slate-300"
-            >
-              <span>Talk to Our Team</span>
-            </Link>
-          </div>
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-12 max-w-4xl mx-auto text-left border-t border-slate-900 mt-12 bg-slate-900/20 p-6 rounded-2xl backdrop-blur-sm">
-            {[
-              { label: "India-wide Clients", val: "220+" },
-              { label: "Products & Platforms", val: `${ALL_PRODUCTS.length}` },
-              { label: "Platform System Uptime", val: "99.9%" },
-              { label: "Active Business Users", val: "15,000+" }
-            ].map((m, i) => (
-              <div key={i}>
-                <div className="text-[10px] uppercase font-mono tracking-widest text-slate-500">{m.label}</div>
-                <div className="text-xl md:text-2xl font-bold font-mono text-cyan-400 mt-1">{m.val}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRODUCT CARDS */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-12">
-          <h2 className="text-sm font-bold tracking-widest text-blue-600 dark:text-cyan-400 uppercase font-mono">Product Suite Showcase</h2>
-          <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-950 dark:text-white">Our Complete ERP & Business System Pools</h3>
-          <p className="max-w-xl mx-auto text-xs sm:text-sm text-slate-500">Click to load feature sheets, customized blueprints, and live pricing modules.</p>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {PRODUCTS.map((prod) => (
-            <Link
-              key={prod.id}
-              to={`/products/${prod.id}`}
-              className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500 transition-all hover:shadow-lg cursor-pointer flex flex-col justify-between group"
-            >
-              <div className="space-y-4">
-                <div className="flex justify-between items-start">
-                  {prod.logoUrl ? (
-                    <img src={prod.logoUrl} alt={`${prod.name} Logo`} width={64} height={64} loading="lazy" className="w-16 h-16 rounded-2xl object-cover bg-white border border-slate-200/80 shadow-sm group-hover:scale-110 transition-transform select-none" referrerPolicy="no-referrer" />
-                  ) : (
-                    <div className="p-3 bg-blue-50 dark:bg-sky-950/40 text-blue-600 dark:text-cyan-400 rounded-xl group-hover:scale-110 transition-transform">
-                      <ProductIcon id={prod.id} />
-                    </div>
-                  )}
-                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
-                    {prod.badge}
-                  </span>
-                </div>
-                <div>
-                  <h4 className="font-display font-semibold text-base text-slate-900 dark:text-slate-200">{prod.name}</h4>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1">{prod.tagline}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-cyan-400 pt-4">
-                <span>Details & pricing</span>
-                <ChevronRight className="w-4 h-4" />
-              </div>
-            </Link>
-          ))}
+          <HeroVisual />
         </div>
       </section>
 
       {/* SERVICES PREVIEW */}
-      <section className="bg-slate-100 dark:bg-slate-900/40 py-16 transition-colors">
+      <section className="py-16 sm:py-20 bg-white dark:bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-3 mb-12">
-            <h2 className="text-sm font-bold tracking-widest text-orange-600 dark:text-orange-400 uppercase font-mono">Our Capabilities</h2>
-            <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-950 dark:text-white">Exceptional Corporate Software Services</h3>
-            <p className="max-w-xl mx-auto text-xs sm:text-sm text-slate-500">Custom software, mobile apps and cloud solutions built around your business.</p>
+            <h2 className="text-sm font-bold tracking-widest text-blue-700 dark:text-cyan-400 uppercase font-mono">What we do</h2>
+            <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-950 dark:text-white">Software services for every stage of your business</h3>
+            <p className="max-w-xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-300">Custom software, mobile apps and cloud solutions built around your business.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {SERVICES.slice(0, 3).map((serv) => (
-              <Link key={serv.id} to={`/services/${serv.id}`} className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 hover:shadow-md transition-shadow block">
-                <div className="p-3 bg-orange-50 dark:bg-orange-950/20 text-orange-600 dark:text-orange-400 rounded-xl w-fit">
+              <Link key={serv.id} to={`/services/${serv.id}`} className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-400 hover:shadow-md transition-all block">
+                <div className="p-3 bg-blue-50 dark:bg-sky-950/40 text-blue-700 dark:text-cyan-400 rounded-xl w-fit">
                   <ServiceIconComp icon={serv.icon} />
                 </div>
                 <h4 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100 mt-4">{serv.name}</h4>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-2">{serv.shortDesc}</p>
-                <div className="pt-4 mt-4 border-t border-slate-50 dark:border-slate-800">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">Core Technologies</span>
-                  <div className="flex flex-wrap gap-1.5 mt-1.5">
-                    {serv.techStack.map((tech, idx) => (
-                      <span key={idx} className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-semibold px-2 py-0.5 rounded font-mono">{tech}</span>
-                    ))}
-                  </div>
-                </div>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{serv.shortDesc}</p>
               </Link>
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link to="/services" className="text-sm font-bold text-blue-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5">
-              <span>View all custom corporate services available</span>
+            <Link to="/services" className="text-sm font-bold text-blue-700 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5">
+              <span>View all services</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-          <div className="space-y-4 text-center lg:text-left">
-            <span className="text-blue-600 dark:text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">Industry Reviews</span>
-            <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-950 dark:text-white">Trusted by Leading Enterprises</h3>
-            <p className="text-sm text-slate-500 leading-relaxed">See how prominent real estate leaders, diagnostic clinical hospitals, and institutional administrators simplify their administrative duties with MultiSarv.</p>
-            <div className="hidden lg:block pt-4">
-              <Link to="/case-studies" className="bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-5 py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all inline-block">
-                View Case Studies
-              </Link>
-            </div>
+      {/* INDUSTRIES */}
+      <section className="py-16 sm:py-20 bg-slate-100 dark:bg-slate-900/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-3 mb-12">
+            <h2 className="text-sm font-bold tracking-widest text-orange-700 dark:text-orange-400 uppercase font-mono">Industries we serve</h2>
+            <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-950 dark:text-white">Experience across business sectors</h3>
           </div>
-          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {[
-              { quote: "Deploying RealtyConnect for our broker pipelines across Mumbai completely transformed client operations. Real-time notifications keep brokers aligned instantly.", author: "Akash Singhal", role: "Director of CRM, Singhal Builders Ltd.", org: "RealtyConnect Customer" },
-              { quote: "The zero-trust Firebase rules security layer on SocietySarv gave our housing society residents complete confidence in payment pathways.", author: "Commander V. K. Rao (Retd)", role: "President, Orchid Hills Heights", org: "SocietySarv Operator" }
-            ].map((t, i) => (
-              <div key={i} className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 flex flex-col justify-between">
-                <p className="text-xs sm:text-sm italic text-slate-600 dark:text-slate-300">"{t.quote}"</p>
-                <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                  <div className="font-bold text-xs sm:text-sm text-slate-950 dark:text-white">{t.author}</div>
-                  <div className="text-[10px] text-slate-400 mt-0.5">{t.role}</div>
-                  <span className="inline-block bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-cyan-400 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mt-2">{t.org}</span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {INDUSTRIES.map(({ name, desc, icon: Icon }) => (
+              <div key={name} className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+                <div className="p-3 bg-orange-50 dark:bg-orange-950/20 text-orange-700 dark:text-orange-400 rounded-xl shrink-0">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div>
+                  <h4 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">{name}</h4>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">{desc}</p>
                 </div>
               </div>
             ))}
@@ -200,6 +173,38 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* WHY MULTISARV */}
+      <section className="py-16 sm:py-20 bg-white dark:bg-slate-950">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center space-y-3 mb-12">
+            <h2 className="text-sm font-bold tracking-widest text-blue-700 dark:text-cyan-400 uppercase font-mono">Why MultiSarv</h2>
+            <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-950 dark:text-white">A practical technology partner</h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {STRENGTHS.map(({ title, desc, icon: Icon }) => (
+              <div key={title} className="space-y-3">
+                <div className="p-3 bg-blue-50 dark:bg-sky-950/40 text-blue-700 dark:text-cyan-400 rounded-xl w-fit">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <h4 className="font-display font-semibold text-base text-slate-900 dark:text-slate-100">{title}</h4>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-slate-950 text-white py-14 px-4">
+        <div className="max-w-3xl mx-auto text-center space-y-5">
+          <h3 className="text-2xl sm:text-3xl font-display font-bold">Have a project in mind?</h3>
+          <p className="text-slate-300 text-base">Tell us what you need and our team will get back to you.</p>
+          <Link to="/contact" className="inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm uppercase tracking-wider px-8 py-4 rounded-xl transition-colors">
+            <span>Contact Us</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

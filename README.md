@@ -24,7 +24,8 @@ firebase deploy --only firestore:rules --project gen-lang-client-0137412133
 
 ## Where things live
 
-- `src/data/master-data.ts` — products, services, privacy policies, case studies
+- `src/data/services.ts` — services shown on the site
+- `src/data/master-data.ts` — per-app privacy policy data only (`/privacy/:id`); products are not shown on the site until launch
 - `src/seo.ts` — page titles and descriptions (used by pages and by `scripts/prerender.mjs`)
 - `public/` — favicon, social share image, `robots.txt`
 - `/admin` — contact inquiries and leads (Google sign-in; admin access is enforced by Firestore rules)

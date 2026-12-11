@@ -1,7 +1,7 @@
 // Post-build step: writes one HTML file per route with the right <title>,
 // description, canonical and Open Graph tags, plus sitemap.xml and 404.html.
-// Firebase Hosting (cleanUrls) serves dist/products/realtyconnect.html at
-// /products/realtyconnect, and 404.html (with a real 404 status) for anything else.
+// Firebase Hosting (cleanUrls) serves dist/services/soft-dev.html at
+// /services/soft-dev, and 404.html (with a real 404 status) for anything else.
 import { build } from "esbuild";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -15,7 +15,8 @@ const result = await build({
   stdin: {
     contents: `
       export * from "./src/seo";
-      export { ALL_PRODUCTS, SERVICES } from "./src/data/master-data";
+      export { ALL_PRODUCTS } from "./src/data/master-data";
+      export { SERVICES } from "./src/data/services";
     `,
     resolveDir: root,
     loader: "ts",
@@ -32,11 +33,10 @@ await writeFile(tmpFile, result.outputFiles[0].text);
 const data = await import(pathToFileURL(tmpFile).href);
 await rm(tmpFile);
 
-const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, productMeta, serviceMeta, privacyMeta, ALL_PRODUCTS, SERVICES } = data;
+const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, serviceMeta, privacyMeta, ALL_PRODUCTS, SERVICES } = data;
 
 const routes = [
   ...Object.entries(PAGE_META).map(([route, meta]) => ({ route, meta })),
-  ...ALL_PRODUCTS.map((p) => ({ route: `/products/${p.id}`, meta: productMeta(p) })),
   ...SERVICES.map((s) => ({ route: `/services/${s.id}`, meta: serviceMeta(s) })),
   ...ALL_PRODUCTS.map((p) => ({ route: `/privacy/${p.id}`, meta: privacyMeta(p) })),
 ];

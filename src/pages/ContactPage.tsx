@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Send, Mail, Phone, MapPin, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
+import { Send, Mail, MapPin, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
 import { useSEO } from "../hooks/useSEO";
-import { PAGE_META } from "../seo";
+import { PAGE_META, ADDRESS_LINES } from "../seo";
 
 export default function ContactPage() {
   useSEO(PAGE_META["/contact"]);
@@ -58,7 +58,7 @@ export default function ContactPage() {
       <div className="text-center space-y-4">
         <span className="text-blue-600 dark:text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">Get in Touch</span>
         <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-950 dark:text-white">Contact MultiSarv</h1>
-        <p className="max-w-lg mx-auto text-sm text-slate-500 dark:text-slate-400">Have a question about our products or a custom software project? Send us a message and our team will get back to you.</p>
+        <p className="max-w-lg mx-auto text-sm text-slate-500 dark:text-slate-400">Have a question or a custom software project in mind? Send us a message and our team will get back to you.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -102,20 +102,20 @@ export default function ContactPage() {
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-name" className="text-[10px] font-mono tracking-wider text-slate-400 block font-bold uppercase">Your Full Name <span className="text-red-500">*</span></label>
+                  <label htmlFor="contact-name" className="text-xs font-mono tracking-wider text-slate-600 dark:text-slate-400 block font-bold uppercase">Your Full Name <span className="text-red-500">*</span></label>
                   <input id="contact-name" name="name" autoComplete="name" type="text" required maxLength={100} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. Anand Sharma" className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-3 placeholder:text-slate-400 text-sm outline-none focus:border-cyan-500 text-slate-900 dark:text-white transition-all" />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="contact-email" className="text-[10px] font-mono tracking-wider text-slate-400 block font-bold uppercase">Email <span className="text-red-500">*</span></label>
+                  <label htmlFor="contact-email" className="text-xs font-mono tracking-wider text-slate-600 dark:text-slate-400 block font-bold uppercase">Email <span className="text-red-500">*</span></label>
                   <input id="contact-email" name="email" autoComplete="email" type="email" required maxLength={100} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="e.g. anand@company.com" className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-3 placeholder:text-slate-400 text-sm outline-none focus:border-cyan-500 text-slate-900 dark:text-white transition-all" />
                 </div>
               </div>
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center">
-                  <label htmlFor="contact-message" className="text-[10px] font-mono tracking-wider text-slate-400 block font-bold uppercase">Your Requirements <span className="text-red-500">*</span></label>
-                  <span className="text-[9px] font-mono text-slate-400">{form.message.length} / 2000</span>
+                  <label htmlFor="contact-message" className="text-xs font-mono tracking-wider text-slate-600 dark:text-slate-400 block font-bold uppercase">Your Requirements <span className="text-red-500">*</span></label>
+                  <span className="text-xs font-mono text-slate-600 dark:text-slate-400">{form.message.length} / 2000</span>
                 </div>
-                <textarea id="contact-message" name="message" required maxLength={2000} rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us which product or service you are interested in and what you need..." className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-3 placeholder:text-slate-400 text-sm outline-none focus:border-cyan-500 text-slate-900 dark:text-white transition-all resize-none" />
+                <textarea id="contact-message" name="message" required maxLength={2000} rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us which service you are interested in and what you need..." className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-3 placeholder:text-slate-400 text-sm outline-none focus:border-cyan-500 text-slate-900 dark:text-white transition-all resize-none" />
               </div>
               <button
                 type="submit"
@@ -141,22 +141,16 @@ export default function ContactPage() {
             </div>
             <div className="space-y-4">
               <div className="space-y-1">
-                <span className="text-[9px] font-mono text-slate-500 uppercase block font-bold">PHONE</span>
-                <a href="tel:+919545870970" className="text-sm font-semibold text-white hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-                  <Phone className="w-4 h-4 text-slate-400" /><span>+91 9545 870 970</span>
-                </a>
-              </div>
-              <div className="space-y-1">
-                <span className="text-[9px] font-mono text-slate-500 uppercase block font-bold">EMAIL</span>
+                <span className="text-xs font-mono text-slate-300 uppercase block font-bold">EMAIL</span>
                 <a href="mailto:contact@multisarv.com" className="text-sm font-semibold text-white hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-                  <Mail className="w-4 h-4 text-slate-400" /><span>contact@multisarv.com</span>
+                  <Mail className="w-4 h-4 text-slate-300" /><span>contact@multisarv.com</span>
                 </a>
               </div>
               <div className="space-y-1">
-                <span className="text-[9px] font-mono text-slate-500 uppercase block font-bold">OFFICE</span>
-                <div className="text-xs text-slate-300 leading-relaxed flex items-start gap-1.5 font-sans">
-                  <MapPin className="w-4 h-4 text-slate-400 mt-0.5 flex-shrink-0" />
-                  <span>Jagatguru Heights, Dehu, Pune, Maharashtra, India</span>
+                <span className="text-xs font-mono text-slate-300 uppercase block font-bold">OFFICE</span>
+                <div className="text-sm text-slate-200 leading-relaxed flex items-start gap-1.5 font-sans">
+                  <MapPin className="w-4 h-4 text-slate-300 mt-0.5 flex-shrink-0" />
+                  <address className="not-italic">{ADDRESS_LINES.join(", ")}</address>
                 </div>
               </div>
             </div>
@@ -165,10 +159,6 @@ export default function ContactPage() {
             <h4 className="font-display font-semibold text-sm text-slate-950 dark:text-white">FAQ</h4>
             <div className="space-y-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               <div className="space-y-1">
-                <h5 className="font-medium text-slate-800 dark:text-slate-200">How quickly will you reply?</h5>
-                <p>Inquiries received before 8 PM IST are reviewed within 2 hours.</p>
-              </div>
-              <div className="space-y-1 pt-2 border-t border-slate-50 dark:border-slate-800/60">
                 <h5 className="font-medium text-slate-800 dark:text-slate-200">Is my data secure?</h5>
                 <p>Yes. Your message is stored securely and is visible only to the MultiSarv team.</p>
               </div>
