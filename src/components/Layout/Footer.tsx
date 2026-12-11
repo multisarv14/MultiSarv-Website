@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Shield, X } from "lucide-react";
 import logoMultiSarv from "../../assets/images/logo-multisarv.webp";
 import { ADDRESS_LINES } from "../../seo";
-import { WORK } from "../../data/work";
+import { INDUSTRIES } from "../../data/industries";
 import { SERVICES } from "../../data/services";
 
 // Terms modal embedded in footer
@@ -83,8 +83,8 @@ export default function Footer() {
             <div className="lg:col-span-3">
               <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Industries</h4>
               <ul className="space-y-2 text-sm text-slate-300">
-                {WORK.map((w) => (
-                  <li key={w.id}><Link to={`/industries/${w.id}`} className="hover:text-cyan-400 hover:underline">{w.industry}: {w.title}</Link></li>
+                {INDUSTRIES.map((ind) => (
+                  <li key={ind.id}><Link to="/#industries" className="hover:text-cyan-400 hover:underline">{ind.name}</Link></li>
                 ))}
               </ul>
             </div>
@@ -106,7 +106,6 @@ export default function Footer() {
                 <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Company</h4>
                 <ul className="space-y-2 text-sm text-slate-300">
                   <li><Link to="/about" className="hover:text-cyan-400 hover:underline">About Us</Link></li>
-                  <li><Link to="/work" className="hover:text-cyan-400 hover:underline">Our Work</Link></li>
                   <li><Link to="/blogs" className="hover:text-cyan-400 hover:underline">Blogs</Link></li>
                   <li><Link to="/contact" className="hover:text-cyan-400 hover:underline">Contact Us</Link></li>
                 </ul>

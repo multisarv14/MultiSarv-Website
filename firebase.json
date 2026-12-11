@@ -13,6 +13,9 @@
       { "source": "/sandbox", "destination": "/contact", "type": 301 },
       { "source": "/products", "destination": "/", "type": 301 },
       { "source": "/products/**", "destination": "/", "type": 301 },
+      { "source": "/work", "destination": "/", "type": 301 },
+      { "source": "/industries", "destination": "/", "type": 301 },
+      { "source": "/industries/**", "destination": "/", "type": 301 },
       { "source": "/pricing", "destination": "/", "type": 301 },
       { "source": "/case-studies", "destination": "/", "type": 301 }
     ],

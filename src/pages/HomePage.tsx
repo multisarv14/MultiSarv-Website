@@ -2,10 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, Globe, Smartphone, Cloud, Bot, Database, BarChart3, Users,
-  Search, PenTool, Hammer, Rocket, LifeBuoy
+  Search, PenTool, Hammer, Rocket, LifeBuoy, Home, Car, UtensilsCrossed, Landmark, GraduationCap, HeartPulse, ShoppingBag
 } from "lucide-react";
-import WorkCard from "../components/WorkCard";
-import { HOME_WORK, WORK } from "../data/work";
+
+const INDUSTRY_ICONS = { Home, Car, UtensilsCrossed, Landmark, Users, GraduationCap, HeartPulse, ShoppingBag };
+import { INDUSTRIES } from "../data/industries";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
 
@@ -109,17 +110,17 @@ export default function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-2">
               <Link
-                to="/work"
+                to="/contact"
                 className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 transition-all text-white"
               >
-                <span>See Our Work</span>
+                <span>Talk to Our Team</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                to="/contact"
+                to="/services"
                 className="w-full sm:w-auto bg-slate-900/80 border border-slate-600 hover:border-slate-400 px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-sm flex items-center justify-center transition-all text-slate-100"
               >
-                Talk to Our Team
+                Our Services
               </Link>
             </div>
           </div>
@@ -132,7 +133,7 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 sm:divide-x divide-slate-700 text-center">
           {[
             { val: "15+", label: "solutions in development" },
-            { val: "9", label: "industries" },
+            { val: "8", label: "industries" },
           ].map((s) => (
             <div key={s.label} className="px-4">
               <div className="text-4xl sm:text-5xl font-display font-extrabold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">{s.val}</div>
@@ -160,20 +161,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* OUR WORK */}
-      <section className="py-16 sm:py-20 bg-slate-100 dark:bg-slate-900/40">
+      {/* INDUSTRIES */}
+      <section id="industries" className="py-16 sm:py-20 bg-slate-100 dark:bg-slate-900/40 scroll-mt-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading tone="orange" kicker="Our Work" title="Solutions in development across industries" intro="Real operational problems, solved with practical software." />
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {HOME_WORK.map((item) => (
-              <WorkCard key={item.id} item={item} />
-            ))}
-          </div>
-          <div className="text-center mt-10">
-            <Link to="/work" className="inline-flex items-center gap-2 text-sm font-bold text-blue-700 dark:text-cyan-400 hover:underline">
-              <span>View all {WORK.length} projects</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+          <SectionHeading tone="orange" kicker="Industries" title="Industries we serve" intro="Technology for organisations across a wide range of sectors." />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {INDUSTRIES.map((ind) => {
+              const Icon = INDUSTRY_ICONS[ind.icon];
+              return (
+                <div key={ind.id} className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
+                  <div className="p-3 bg-orange-50 dark:bg-orange-950/20 text-orange-700 dark:text-orange-400 rounded-xl w-fit">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h4 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100">{ind.name}</h4>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{ind.line}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

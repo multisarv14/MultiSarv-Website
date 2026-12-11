@@ -2,17 +2,14 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, Mail, MapPin } from "lucide-react";
 import logoMultiSarv from "../../assets/images/logo-multisarv.webp";
-import { WORK } from "../../data/work";
 import { SERVICES } from "../../data/services";
 
 interface MenuLink { path: string; label: string }
 interface NavGroup { label: string; path: string; links: MenuLink[]; footer?: MenuLink }
 
-const INDUSTRY_LINKS: MenuLink[] = WORK.map((w) => ({ path: `/industries/${w.id}`, label: `${w.industry}: ${w.title}` }));
 const SERVICE_LINKS: MenuLink[] = SERVICES.map((s) => ({ path: `/services/${s.id}`, label: s.name }));
 
 const NAV_GROUPS: NavGroup[] = [
-  { label: "Industries", path: "/industries", links: INDUSTRY_LINKS, footer: { path: "/work", label: "View all our work" } },
   { label: "Services", path: "/services", links: SERVICE_LINKS, footer: { path: "/services", label: "All services" } },
   {
     label: "Company", path: "/about",
@@ -27,8 +24,7 @@ export default function Header() {
   useEffect(() => setMobileMenuOpen(false), [location.pathname]);
 
   const isActive = (path: string) => (path === "/" ? location.pathname === "/" : location.pathname.startsWith(path));
-  const groupActive = (g: NavGroup) =>
-    g.links.some((l) => isActive(l.path)) || (g.label === "Industries" && isActive("/work"));
+  const groupActive = (g: NavGroup) => g.links.some((l) => isActive(l.path));
 
   const topLink = (path: string, label: string) => (
     <Link
@@ -72,6 +68,7 @@ export default function Header() {
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
           {topLink("/", "Home")}
+          {topLink("/#industries", "Industries")}
           {NAV_GROUPS.map((g) => (
             <div key={g.label} className="relative group">
               <button
@@ -104,7 +101,6 @@ export default function Header() {
               </div>
             </div>
           ))}
-          {topLink("/work", "Our Work")}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -130,7 +126,7 @@ export default function Header() {
       {mobileMenuOpen && (
         <nav aria-label="Mobile" className="lg:hidden bg-slate-900 border-t border-slate-800 max-h-[calc(100vh-5rem)] overflow-y-auto px-4 py-4 space-y-5">
           <div className="grid grid-cols-2 gap-2">
-            {[{ path: "/", label: "Home" }, { path: "/work", label: "Our Work" }].map((l) => (
+            {[{ path: "/", label: "Home" }, { path: "/#industries", label: "Industries" }].map((l) => (
               <Link key={l.path} to={l.path} className={`px-4 py-3 rounded-lg text-base font-medium ${isActive(l.path) ? "bg-slate-800 text-cyan-400" : "text-slate-100 bg-slate-800/50"}`}>
                 {l.label}
               </Link>

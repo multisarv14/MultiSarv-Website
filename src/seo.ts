@@ -36,10 +36,6 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: "Services — Custom Software, Mobile Apps & Cloud",
     description: "MultiSarv offers custom software development, mobile apps, CRM development, AI integration, business automation, SaaS development, digital transformation and cloud solutions.",
   },
-  "/work": {
-    title: "Our Work — Solutions in Development Across Industries",
-    description: "Solutions MultiSarv is building for real estate, housing societies, automotive, dairy, community finance, recruitment, HR and education.",
-  },
   "/about": {
     title: "About MultiSarv — Mission, Vision & Founder",
     description: "Learn about MultiSarv's mission to bring reliable, affordable software to businesses in India, and meet our founder.",
