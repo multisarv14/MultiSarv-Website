@@ -107,6 +107,7 @@ export default function Footer() {
                 <ul className="space-y-2 text-sm text-slate-300">
                   <li><Link to="/about" className="hover:text-cyan-400 hover:underline">About Us</Link></li>
                   <li><Link to="/careers" className="hover:text-cyan-400 hover:underline">Careers</Link></li>
+                  <li><Link to="/investors" className="hover:text-cyan-400 hover:underline">Investors</Link></li>
                   <li><Link to="/blogs" className="hover:text-cyan-400 hover:underline">Blogs</Link></li>
                   <li><Link to="/contact" className="hover:text-cyan-400 hover:underline">Contact Us</Link></li>
                 </ul>

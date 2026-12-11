@@ -13,7 +13,7 @@ const NAV_GROUPS: NavGroup[] = [
   { label: "Services", path: "/services", links: SERVICE_LINKS, footer: { path: "/services", label: "All services" } },
   {
     label: "Company", path: "/about",
-    links: [{ path: "/about", label: "About Us" }, { path: "/blogs", label: "Blogs" }],
+    links: [{ path: "/about", label: "About Us" }, { path: "/investors", label: "Investors" }, { path: "/blogs", label: "Blogs" }],
   },
 ];
 

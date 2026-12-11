@@ -42,7 +42,11 @@ export const PAGE_META: Record<string, PageMeta> = {
   },
   "/careers": {
     title: "Careers — Internships at MultiSarv",
-    description: "Internship openings are available at MultiSarv. Apply by email to contact@multisarv.com.",
+    description: "Internship openings are available at MultiSarv. Apply by email to hr@multisarv.com.",
+  },
+  "/investors": {
+    title: "Investors — MultiSarv",
+    description: "For investor enquiries, contact MultiSarv at investor@multisarv.com.",
   },
   "/blogs": {
     title: "Blogs — MultiSarv Knowledge Base",
