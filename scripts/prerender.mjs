@@ -17,6 +17,7 @@ const result = await build({
       export * from "./src/seo";
       export { ALL_PRODUCTS } from "./src/data/master-data";
       export { SERVICES } from "./src/data/services";
+      export { WORK, industryMeta } from "./src/data/work";
     `,
     resolveDir: root,
     loader: "ts",
@@ -33,10 +34,11 @@ await writeFile(tmpFile, result.outputFiles[0].text);
 const data = await import(pathToFileURL(tmpFile).href);
 await rm(tmpFile);
 
-const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, serviceMeta, privacyMeta, ALL_PRODUCTS, SERVICES } = data;
+const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, serviceMeta, privacyMeta, ALL_PRODUCTS, SERVICES, WORK, industryMeta } = data;
 
 const routes = [
   ...Object.entries(PAGE_META).map(([route, meta]) => ({ route, meta })),
+  ...WORK.map((w) => ({ route: `/industries/${w.id}`, meta: industryMeta(w) })),
   ...SERVICES.map((s) => ({ route: `/services/${s.id}`, meta: serviceMeta(s) })),
   ...ALL_PRODUCTS.map((p) => ({ route: `/privacy/${p.id}`, meta: privacyMeta(p) })),
 ];

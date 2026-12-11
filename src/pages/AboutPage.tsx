@@ -26,7 +26,7 @@ export default function AboutPage() {
             MultiSarv Technologies was founded to bring dependable, professional software to Indian businesses of every size. Global software rarely fits India's local regulatory, language and operational needs, and we build technology that does.
           </p>
           <p className="text-slate-300 text-sm leading-relaxed mt-4">
-            We are based in Pune and work with businesses in real estate, housing societies, healthcare, education, retail and finance, building on Google Cloud and Firebase.
+            We are based in Pune and are building solutions for real estate, housing societies, automotive, dairy, community finance, recruitment, HR and education, on Google Cloud and Firebase.
           </p>
         </div>
       </div>

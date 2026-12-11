@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Shield, X } from "lucide-react";
-import Logo from "../Logo";
+import logoMultiSarv from "../../assets/images/logo-multisarv.webp";
 import { ADDRESS_LINES } from "../../seo";
+import { WORK } from "../../data/work";
+import { SERVICES } from "../../data/services";
 
 // Terms modal embedded in footer
 function TermsModal({ onClose }: { onClose: () => void }) {
@@ -60,35 +62,55 @@ export default function Footer() {
 
   return (
     <>
-      <footer id="corporate-footer" className="bg-slate-950 text-slate-300 py-12 border-t border-slate-900 mt-auto transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <footer id="corporate-footer" className="bg-slate-950 text-slate-300 pt-14 pb-8 border-t border-slate-800 mt-auto">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
 
             {/* Brand */}
-            <div className="space-y-4">
+            <div className="space-y-4 sm:col-span-2 lg:col-span-4">
               <div className="flex items-center gap-3">
-                <Logo className="w-14 h-14 shrink-0" />
-                <span className="font-display font-bold text-white text-xl">MultiSarv</span>
+                <img src={logoMultiSarv} alt="" width={64} height={64} loading="lazy" className="w-16 h-16 rounded-xl object-cover bg-white" />
+                <span className="font-display font-bold text-white text-2xl">MultiSarv</span>
               </div>
-              <p className="text-sm text-slate-300 max-w-xs leading-relaxed font-sans">
+              <p className="text-sm text-slate-300 max-w-sm leading-relaxed font-sans">
                 Custom software, mobile apps and cloud solutions for businesses in India.
               </p>
-              <div className="text-sm text-slate-300">Innovate. Integrate. Inspire.</div>
+              <div className="text-sm text-slate-300 font-display">Innovate. Integrate. Inspire.</div>
             </div>
 
-            {/* Quick Links */}
-            <div>
-              <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Quick Links</h4>
+            {/* Industries */}
+            <div className="lg:col-span-3">
+              <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Industries</h4>
               <ul className="space-y-2 text-sm text-slate-300">
-                <li><Link to="/services" className="hover:text-cyan-400 hover:underline">Our Services</Link></li>
-                <li><Link to="/about" className="hover:text-cyan-400 hover:underline">About Us</Link></li>
-                <li><Link to="/blogs" className="hover:text-cyan-400 hover:underline">Blogs</Link></li>
-                <li><Link to="/contact" className="hover:text-cyan-400 hover:underline">Contact Us</Link></li>
+                {WORK.map((w) => (
+                  <li key={w.id}><Link to={`/industries/${w.id}`} className="hover:text-cyan-400 hover:underline">{w.industry}: {w.title}</Link></li>
+                ))}
               </ul>
             </div>
 
-            {/* Contact */}
+            {/* Services */}
+            <div className="lg:col-span-2">
+              <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Services</h4>
+              <ul className="space-y-2 text-sm text-slate-300">
+                {SERVICES.slice(0, 6).map((s) => (
+                  <li key={s.id}><Link to={`/services/${s.id}`} className="hover:text-cyan-400 hover:underline">{s.name}</Link></li>
+                ))}
+                <li><Link to="/services" className="text-cyan-400 hover:underline">All services →</Link></li>
+              </ul>
+            </div>
+
+            {/* Company + Contact */}
+            <div className="lg:col-span-3 space-y-8">
+              <div>
+                <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Company</h4>
+                <ul className="space-y-2 text-sm text-slate-300">
+                  <li><Link to="/about" className="hover:text-cyan-400 hover:underline">About Us</Link></li>
+                  <li><Link to="/work" className="hover:text-cyan-400 hover:underline">Our Work</Link></li>
+                  <li><Link to="/blogs" className="hover:text-cyan-400 hover:underline">Blogs</Link></li>
+                  <li><Link to="/contact" className="hover:text-cyan-400 hover:underline">Contact Us</Link></li>
+                </ul>
+              </div>
             <div>
               <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Contact</h4>
               <ul className="space-y-3 text-sm text-slate-300">
@@ -98,6 +120,7 @@ export default function Footer() {
                   <address className="not-italic leading-relaxed">{ADDRESS_LINES.join(", ")}</address>
                 </li>
               </ul>
+            </div>
             </div>
 
           </div>
