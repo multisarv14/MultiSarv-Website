@@ -1,6 +1,10 @@
 {
   "hosting": {
     "public": "dist",
+    "predeploy": [
+      "npm install --no-audit --no-fund",
+      "npm run build"
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
