@@ -3,6 +3,7 @@ import { AlertCircle, Lock, Mail, RefreshCw, Search, Shield, Sliders, Trash2 } f
 import { useAdmin } from "../hooks/useAdmin";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
+import { seedHomeDefaults } from "../hooks/useHomeContent";
 import type { Lead } from "../types";
 
 const STATUS_COLORS: Record<Lead["status"], string> = {
@@ -27,6 +28,7 @@ export default function AdminPage() {
     leads, contactForms, deleteContactForm, deleteLead, updateLeadStatus,
   } = useAdmin();
 
+  const [seedMsg, setSeedMsg] = useState("");
   const [tab, setTab] = useState<"contacts" | "leads">("contacts");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -105,6 +107,24 @@ export default function AdminPage() {
             Signed in as {user.email} ·{" "}
             <button onClick={handleLogout} className="text-rose-500 hover:underline font-semibold cursor-pointer">Sign out</button>
           </p>
+        </div>
+        <div className="space-y-2">
+          <button
+            onClick={async () => {
+              setSeedMsg("Seeding…");
+              try {
+                const r = await seedHomeDefaults();
+                setSeedMsg(`Home defaults: ${r.created} created, ${r.skipped} already existed.`);
+              } catch (e) {
+                console.error(e);
+                setSeedMsg("Seeding failed. Check the console.");
+              }
+            }}
+            className="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs tracking-wider uppercase px-4 py-2.5 rounded-xl cursor-pointer"
+          >
+            Seed Home page defaults
+          </button>
+          {seedMsg && <p role="status" className="text-xs text-slate-500">{seedMsg}</p>}
         </div>
         <div className="grid grid-cols-2 gap-3 text-center">
           <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl px-5 py-3">

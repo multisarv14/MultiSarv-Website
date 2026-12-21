@@ -92,6 +92,15 @@ service cloud.firestore {
              (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 50));
     }
 
+    // Early Access schema validation
+    function isValidEarlyAccess(data) {
+      return data.keys().hasAll(['name', 'email', 'createdAt']) &&
+             data.keys().hasOnly(['name', 'email', 'createdAt']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.email is string && data.email.size() > 0 && data.email.size() <= 100 &&
+             data.createdAt is string && data.createdAt.size() <= 50;
+    }
+
     // Audit Log schema validation
     function isValidAuditLog(data) {
       return data.keys().hasAll(['logId', 'userId', 'userName', 'userRole', 'action', 'module', 'documentId', 'timestamp']) &&
@@ -150,6 +159,24 @@ service cloud.firestore {
     match /settings/{docId} {
       allow read: if isSignedIn();
       allow write: if isAdmin();
+    }
+
+    // Website CMS (managed from core): published content is public, everything else admin only
+    match /cmsPages/{pageId} {
+      allow get: if resource.data.status == 'published' || isAdmin();
+      allow list: if isAdmin();
+      allow write: if isAdmin() && isValidId(pageId);
+    }
+
+    match /domains/{domainId} {
+      allow read: if resource.data.status == 'published' || isAdmin();
+      allow write: if isAdmin() && isValidId(domainId);
+    }
+
+    // Early access sign-ups: anyone can submit, only admins can read
+    match /earlyAccess/{docId} {
+      allow create: if isValidId(docId) && isValidEarlyAccess(incoming());
+      allow read, update, delete: if isAdmin();
     }
 
     // Audit Logs
