@@ -3,9 +3,35 @@ import { Link } from "react-router-dom";
 import { Eye, Award, Cpu, ArrowRight } from "lucide-react";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
+import { useAboutContent, TeamMember } from "../hooks/useAboutContent";
+
+function MemberCard({ m }: { m: TeamMember }) {
+  return (
+    <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
+      {m.photoUrl ? (
+        <img
+          src={m.photoUrl}
+          alt={m.photoAlt || `${m.name}, ${m.role}`}
+          width={96}
+          height={96}
+          loading="lazy"
+          decoding="async"
+          className="w-24 h-24 rounded-xl object-cover mb-4"
+        />
+      ) : (
+        <div className="w-14 h-14 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-slate-700 dark:text-slate-300 font-mono text-xl mb-4" aria-hidden="true">
+          {m.name.replace(/^(mr|ms|mrs)\.?\s*/i, "").charAt(0).toUpperCase()}
+        </div>
+      )}
+      <div className="font-bold text-base text-slate-950 dark:text-white font-display">{m.name}</div>
+      {m.role && <div className="text-sm text-blue-700 dark:text-cyan-400 mt-0.5">{m.role}</div>}
+    </div>
+  );
+}
 
 export default function AboutPage() {
   useSEO(PAGE_META["/about"]);
+  const { about, founder, others } = useAboutContent();
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
@@ -22,12 +48,9 @@ export default function AboutPage() {
         <div className="max-w-3xl">
           <span className="text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">Our Story</span>
           <h2 className="text-2xl sm:text-3xl font-display font-bold mt-2 mb-4">Built in India. Engineered for Scale.</h2>
-          <p className="text-slate-300 text-sm leading-relaxed">
-            MultiSarv Technologies was founded to bring dependable, professional software to Indian businesses of every size. Global software rarely fits India's local regulatory, language and operational needs, and we build technology that does.
-          </p>
-          <p className="text-slate-300 text-sm leading-relaxed mt-4">
-            We are based in Pune and build web, mobile, cloud and AI solutions for organisations across industries, on Google Cloud and Firebase.
-          </p>
+          {about.story.map((para, i) => (
+            <p key={i} className={`text-slate-300 text-sm leading-relaxed ${i > 0 ? "mt-4" : ""}`}>{para}</p>
+          ))}
         </div>
       </div>
 
@@ -36,13 +59,13 @@ export default function AboutPage() {
         {[
           {
             title: "Company Vision",
-            desc: "To make secure, professional business software accessible to startups and established companies alike.",
+            desc: about.vision,
             icon: "Eye",
             color: "border-blue-100 hover:border-blue-400 text-blue-600 dark:text-cyan-400"
           },
           {
             title: "Company Mission",
-            desc: "To replace fragile, hard-to-maintain systems with secure, low-maintenance cloud software that Indian businesses of every size can afford.",
+            desc: about.mission,
             icon: "Award",
             color: "border-cyan-100 hover:border-cyan-400 text-cyan-600 dark:text-cyan-400"
           },
@@ -72,15 +95,19 @@ export default function AboutPage() {
           <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-950 dark:text-white">Meet the founder</h3>
         </div>
         <div id="leadership-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <div className="w-14 h-14 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-slate-700 dark:text-slate-300 font-mono text-xl mb-4" aria-hidden="true">
-              M
-            </div>
-            <div className="font-bold text-base text-slate-950 dark:text-white font-display">Mr. Mukesh</div>
-            <div className="text-sm text-blue-700 dark:text-cyan-400 mt-0.5">Founder</div>
-          </div>
+          <MemberCard m={founder} />
         </div>
       </div>
+
+      {/* Team grid: hidden until real people are published from core */}
+      {others.length > 0 && (
+        <div className="space-y-6">
+          <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-950 dark:text-white">Our team</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {others.map((m) => <MemberCard key={m.id} m={m} />)}
+          </div>
+        </div>
+      )}
 
       {/* Tech Stack */}
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-8 border border-slate-100 dark:border-slate-800 space-y-6">

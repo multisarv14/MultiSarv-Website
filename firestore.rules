@@ -140,6 +140,16 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Public mirror written by core on Publish (only visible content). Read is public, write is admin-only.
+    match /publicContent/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /publicTeam/{memberId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Contact Forms
     match /contactForms/{docId} {
       allow create: if isValidId(docId) && isValidContactForm(incoming());
