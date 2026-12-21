@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useSiteContent } from "./useSiteContent";
 import { SITE_NAME, SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION, formatTitle } from "../seo";
 
 interface SEOProps {
@@ -30,6 +31,12 @@ function setCanonical(href: string) {
 
 export function useSEO({ title, description, noindex }: SEOProps) {
   const { pathname } = useLocation();
+  const { settings } = useSiteContent().content;
+  // The home page title and description are managed from the admin Website settings.
+  if (pathname === "/") {
+    title = settings.metaTitle || title;
+    description = settings.metaDescription || description;
+  }
 
   useEffect(() => {
     const fullTitle = title ? formatTitle(title) : DEFAULT_TITLE;

@@ -146,6 +146,19 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Website content managed from the admin panel (public read, admin-only write).
+    // Each document is { data: <map>, updatedAt, updatedBy } and the id must be a known content key.
+    match /siteContent/{docId} {
+      allow read: if true;
+      allow create, update: if isAdmin() &&
+        docId in ['settings', 'home', 'about', 'contact', 'services', 'industries'] &&
+        incoming().keys().hasOnly(['data', 'updatedAt', 'updatedBy']) &&
+        incoming().keys().hasAll(['data', 'updatedAt']) &&
+        incoming().data is map &&
+        incoming().updatedAt is string && incoming().updatedAt.size() <= 50;
+      allow delete: if isAdmin(); // resets that part of the site to the built-in defaults
+    }
+
     // General settings config
     match /settings/{docId} {
       allow read: if isSignedIn();

@@ -1,34 +1,28 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
-import {
-  Code, Activity, Layers, Bot, Sliders, Globe, Briefcase, Shield,
-  Check, ChevronRight, ArrowLeft, ArrowRight
-} from "lucide-react";
-import { SERVICES } from "../data/services";
+import { Check, ChevronRight, ArrowLeft, ArrowRight } from "lucide-react";
+import Icon from "../components/Icon";
+import { safeUrl, useServices, useSiteContent } from "../hooks/useSiteContent";
 import { useSEO } from "../hooks/useSEO";
 import { NOT_FOUND_META, serviceMeta } from "../seo";
 
-function ServiceIcon({ icon, size = "w-8 h-8" }: { icon: string; size?: string }) {
-  const map: Record<string, React.ReactNode> = {
-    Code: <Code className={size} />,
-    Activity: <Activity className={size} />,
-    Layers: <Layers className={size} />,
-    Bot: <Bot className={size} />,
-    Sliders: <Sliders className={size} />,
-    Globe: <Globe className={size} />,
-    Briefcase: <Briefcase className={size} />,
-    Shield: <Shield className={size} />,
-  };
-  return <>{map[icon] || <Code className={size} />}</>;
+function ServiceIcon({ icon, imageUrl, size = "w-8 h-8" }: { icon: string; imageUrl?: string; size?: string }) {
+  const img = safeUrl(imageUrl);
+  if (img) return <img src={img} alt="" loading="lazy" className={`${size} object-cover rounded`} />;
+  return <Icon name={icon} className={size} />;
 }
 
 export default function ServiceDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const { loaded } = useSiteContent();
+  const SERVICES = useServices(); // inactive services are not listed, so their pages show "not found"
   const service = SERVICES.find((s) => s.id === id);
 
   useSEO(service ? serviceMeta(service) : NOT_FOUND_META);
 
   if (!service) {
+    // Services added in the admin panel are not known until the content has loaded.
+    if (!loaded) return <div className="min-h-[60vh]" aria-busy="true" />;
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center space-y-6">
         <h1 className="text-3xl font-display font-bold text-slate-950 dark:text-white">Service Not Found</h1>
@@ -57,7 +51,7 @@ export default function ServiceDetailPage() {
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-100 dark:border-slate-800 space-y-8">
         <div className="flex items-start gap-6">
           <div className="p-4 bg-blue-50 dark:bg-sky-950/40 text-blue-600 dark:text-cyan-400 rounded-2xl shrink-0">
-            <ServiceIcon icon={service.icon} />
+            <ServiceIcon icon={service.icon} imageUrl={service.imageUrl} />
           </div>
           <div className="space-y-2">
             <span className="text-blue-600 dark:text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">MultiSarv Service</span>
@@ -113,7 +107,7 @@ export default function ServiceDetailPage() {
           {otherServices.map((s) => (
             <Link key={s.id} to={`/services/${s.id}`} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-blue-400 transition-all group">
               <div className="p-2.5 bg-blue-50 dark:bg-sky-950/40 text-blue-600 dark:text-cyan-400 rounded-xl w-fit mb-3 group-hover:scale-110 transition-transform">
-                <ServiceIcon icon={s.icon} size="w-4 h-4" />
+                <ServiceIcon icon={s.icon} imageUrl={s.imageUrl} size="w-4 h-4" />
               </div>
               <div className="font-bold text-sm text-slate-900 dark:text-white">{s.name}</div>
               <p className="text-xs text-slate-500 mt-1 line-clamp-2">{s.shortDesc}</p>

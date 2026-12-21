@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import Header from "./components/Layout/Header";
 import Footer from "./components/Layout/Footer";
 import HomePage from "./pages/HomePage";
+import { SiteContentProvider } from "./hooks/useSiteContent";
 
 // Route-level code splitting: only the home page ships in the main bundle.
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
@@ -47,6 +48,7 @@ function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
+    <SiteContentProvider>
     <BrowserRouter>
       <ScrollToTop />
       <Layout>
@@ -75,5 +77,6 @@ export default function App() {
         </Suspense>
       </Layout>
     </BrowserRouter>
+    </SiteContentProvider>
   );
 }

@@ -24,7 +24,8 @@
       { "source": "/case-studies", "destination": "/", "type": 301 }
     ],
     "rewrites": [
-      { "source": "/blogs/**", "destination": "/blogs.html" }
+      { "source": "/blogs/**", "destination": "/blogs.html" },
+      { "source": "/services/**", "destination": "/services.html" }
     ],
     "headers": [
       {

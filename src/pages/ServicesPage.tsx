@@ -1,28 +1,20 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  Code, Activity, Layers, Bot, Sliders, Globe, Briefcase, Shield, Check, ChevronRight, ArrowRight
-} from "lucide-react";
-import { SERVICES } from "../data/services";
+import { Check, ChevronRight } from "lucide-react";
+import Icon from "../components/Icon";
+import { safeUrl, useServices } from "../hooks/useSiteContent";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
 
-function ServiceIcon({ icon }: { icon: string }) {
-  const map: Record<string, React.ReactNode> = {
-    Code: <Code className="w-5 h-5" />,
-    Activity: <Activity className="w-5 h-5" />,
-    Layers: <Layers className="w-5 h-5" />,
-    Bot: <Bot className="w-5 h-5" />,
-    Sliders: <Sliders className="w-5 h-5" />,
-    Globe: <Globe className="w-5 h-5" />,
-    Briefcase: <Briefcase className="w-5 h-5" />,
-    Shield: <Shield className="w-5 h-5" />,
-  };
-  return <>{map[icon] || <Code className="w-5 h-5" />}</>;
+function ServiceIcon({ icon, imageUrl }: { icon: string; imageUrl?: string }) {
+  const img = safeUrl(imageUrl);
+  if (img) return <img src={img} alt="" loading="lazy" className="w-5 h-5 object-cover rounded" />;
+  return <Icon name={icon} className="w-5 h-5" />;
 }
 
 export default function ServicesPage() {
   useSEO(PAGE_META["/services"]);
+  const SERVICES = useServices();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
@@ -46,7 +38,7 @@ export default function ServicesPage() {
           >
             <div className="space-y-4">
               <div className="p-3 bg-blue-50 dark:bg-sky-950/40 text-blue-600 dark:text-cyan-400 rounded-xl w-fit group-hover:scale-110 transition-transform">
-                <ServiceIcon icon={serv.icon} />
+                <ServiceIcon icon={serv.icon} imageUrl={serv.imageUrl} />
               </div>
               <div>
                 <h4 className="font-display font-bold text-base text-slate-950 dark:text-white">{serv.name}</h4>

@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { AlertCircle, Lock, Mail, RefreshCw, Search, Shield, Sliders, Trash2 } from "lucide-react";
 import { useAdmin } from "../hooks/useAdmin";
+import { Dashboard, UsersPanel } from "./admin/panels";
+import { AboutEditor, ContactEditor, HomeEditor, IndustriesEditor, ServicesEditor, WebsiteEditor } from "./admin/editors";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
 import type { Lead } from "../types";
@@ -19,14 +21,28 @@ const STATUS_LABELS: Record<Lead["status"], string> = {
   closed: "Closed",
 };
 
+const SECTIONS = [
+  { id: "dashboard", label: "Dashboard" },
+  { id: "website", label: "Website" },
+  { id: "home", label: "Homepage" },
+  { id: "services", label: "Services" },
+  { id: "industries", label: "Industries" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+  { id: "inbox", label: "Enquiries & leads" },
+  { id: "users", label: "Users" },
+] as const;
+
 export default function AdminPage() {
   useSEO(PAGE_META["/admin"]);
 
   const {
     user, authLoading, isAdmin, adminChecked, handleLogin, handleLogout,
     leads, contactForms, deleteContactForm, deleteLead, updateLeadStatus,
+    users, logs, saveSiteDoc, resetSiteDoc, setUserRole,
   } = useAdmin();
 
+  const [section, setSection] = useState<(typeof SECTIONS)[number]["id"]>("dashboard");
   const [tab, setTab] = useState<"contacts" | "leads">("contacts");
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -118,6 +134,33 @@ export default function AdminPage() {
         </div>
       </div>
 
+      <nav aria-label="Admin sections" className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+        {SECTIONS.map((s) => (
+          <button
+            key={s.id}
+            onClick={() => setSection(s.id)}
+            aria-current={section === s.id ? "page" : undefined}
+            className={`whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer transition-colors ${
+              section === s.id
+                ? "bg-cyan-500 text-slate-950"
+                : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-cyan-400"
+            }`}
+          >
+            {s.label}
+          </button>
+        ))}
+      </nav>
+
+      {section === "dashboard" && <Dashboard enquiries={contactForms.length} leads={leads.length} logs={logs} />}
+      {section === "website" && <WebsiteEditor admin={{ saveSiteDoc, resetSiteDoc }} />}
+      {section === "home" && <HomeEditor admin={{ saveSiteDoc, resetSiteDoc }} />}
+      {section === "services" && <ServicesEditor admin={{ saveSiteDoc, resetSiteDoc }} />}
+      {section === "industries" && <IndustriesEditor admin={{ saveSiteDoc, resetSiteDoc }} />}
+      {section === "about" && <AboutEditor admin={{ saveSiteDoc, resetSiteDoc }} />}
+      {section === "contact" && <ContactEditor admin={{ saveSiteDoc, resetSiteDoc }} />}
+      {section === "users" && <UsersPanel users={users} currentUid={user.uid} setRole={setUserRole} />}
+
+      {section === "inbox" && (
       <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-100 dark:border-slate-800 space-y-4">
         <div className="flex flex-col sm:flex-row gap-3 justify-between items-start sm:items-center pb-2 border-b border-slate-50 dark:border-slate-800/60">
           <h2 className="font-display font-medium text-lg text-slate-950 dark:text-white flex items-center gap-2">
@@ -273,6 +316,7 @@ export default function AdminPage() {
           </>
         )}
       </div>
+      )}
     </div>
   );
 }

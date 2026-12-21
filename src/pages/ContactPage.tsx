@@ -1,11 +1,16 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Send, Mail, MapPin, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
+import { Send, Mail, MapPin, Phone, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
 import { useSEO } from "../hooks/useSEO";
-import { PAGE_META, ADDRESS_LINES } from "../seo";
+import { useSiteContent } from "../hooks/useSiteContent";
+import { PAGE_META } from "../seo";
+
+// Only Google Maps embed URLs are accepted for the map frame.
+const MAP_EMBED = /^https:\/\/www\.google\.com\/maps\/embed\?/;
 
 export default function ContactPage() {
   useSEO(PAGE_META["/contact"]);
+  const { contact } = useSiteContent().content;
 
   const [searchParams] = useSearchParams();
   const interest = searchParams.get("product") || searchParams.get("service");
@@ -46,7 +51,7 @@ export default function ContactPage() {
       setStatus({
         loading: false,
         success: false,
-        error: "Sorry, we couldn't send your message. Please try again, or email contact@multisarv.com directly."
+        error: `Sorry, we couldn't send your message. Please try again, or email ${contact.email} directly.`
       });
     }
   };
@@ -56,9 +61,9 @@ export default function ContactPage() {
 
       {/* Header */}
       <div className="text-center space-y-4">
-        <span className="text-blue-600 dark:text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">Get in Touch</span>
-        <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-950 dark:text-white">Contact MultiSarv</h1>
-        <p className="max-w-lg mx-auto text-sm text-slate-500 dark:text-slate-400">Have a question or a custom software project in mind? Send us a message and our team will get back to you.</p>
+        <span className="text-blue-600 dark:text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">{contact.kicker}</span>
+        <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-950 dark:text-white">{contact.title}</h1>
+        <p className="max-w-lg mx-auto text-sm text-slate-500 dark:text-slate-400">{contact.intro}</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -68,12 +73,16 @@ export default function ContactPage() {
           <div className="border-b border-slate-50 dark:border-slate-800/80 pb-4">
             <h3 className="font-display font-semibold text-lg text-slate-950 dark:text-white flex items-center gap-2">
               <Send className="w-5 h-5 text-cyan-500" />
-              <span>Send us a message</span>
+              <span>{contact.formTitle}</span>
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">Fields marked * are required.</p>
+            {contact.formEnabled && <p className="text-xs text-slate-400 mt-0.5">Fields marked * are required.</p>}
           </div>
 
-          {status.success ? (
+          {!contact.formEnabled ? (
+            <div className="bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 p-6 rounded-2xl text-sm text-slate-600 dark:text-slate-300">
+              {contact.disabledMessage}
+            </div>
+          ) : status.success ? (
             <div className="bg-emerald-50/20 dark:bg-emerald-950/10 border border-emerald-500/20 p-6 rounded-2xl text-center space-y-4">
               <div className="w-12 h-12 bg-emerald-50/10 dark:bg-emerald-900/20 text-emerald-500 rounded-full flex items-center justify-center mx-auto border border-emerald-100/20">
                 <CheckCircle className="w-6 h-6" />
@@ -81,7 +90,7 @@ export default function ContactPage() {
               <div className="space-y-1">
                 <h4 className="font-display font-bold text-slate-950 dark:text-white text-base">Message sent</h4>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm mx-auto">
-                  Thank you for contacting MultiSarv. Our team will get back to you shortly.
+                  {contact.successMessage}
                 </p>
               </div>
               <button
@@ -140,28 +149,49 @@ export default function ContactPage() {
               <span>Reach us directly</span>
             </div>
             <div className="space-y-4">
-              <div className="space-y-1">
-                <span className="text-xs font-mono text-slate-300 uppercase block font-bold">EMAIL</span>
-                <a href="mailto:contact@multisarv.com" className="text-sm font-semibold text-white hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-                  <Mail className="w-4 h-4 text-slate-300" /><span>contact@multisarv.com</span>
-                </a>
-              </div>
+              {contact.email && (
+                <div className="space-y-1">
+                  <span className="text-xs font-mono text-slate-300 uppercase block font-bold">EMAIL</span>
+                  <a href={`mailto:${contact.email}`} className="text-sm font-semibold text-white hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                    <Mail className="w-4 h-4 text-slate-300" /><span>{contact.email}</span>
+                  </a>
+                </div>
+              )}
+              {contact.phone && (
+                <div className="space-y-1">
+                  <span className="text-xs font-mono text-slate-300 uppercase block font-bold">PHONE</span>
+                  <a href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`} className="text-sm font-semibold text-white hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                    <Phone className="w-4 h-4 text-slate-300" /><span>{contact.phone}</span>
+                  </a>
+                </div>
+              )}
               <div className="space-y-1">
                 <span className="text-xs font-mono text-slate-300 uppercase block font-bold">OFFICE</span>
                 <div className="text-sm text-slate-200 leading-relaxed flex items-start gap-1.5 font-sans">
                   <MapPin className="w-4 h-4 text-slate-300 mt-0.5 flex-shrink-0" />
-                  <address className="not-italic">{ADDRESS_LINES.join(", ")}</address>
+                  <address className="not-italic">{contact.addressLines.join(", ")}</address>
                 </div>
               </div>
             </div>
+            {MAP_EMBED.test(contact.mapEmbedUrl) && (
+              <iframe
+                src={contact.mapEmbedUrl}
+                title="Office location map"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-56 rounded-2xl border border-slate-800"
+              />
+            )}
           </div>
           <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 rounded-3xl space-y-4 font-sans">
             <h4 className="font-display font-semibold text-sm text-slate-950 dark:text-white">FAQ</h4>
             <div className="space-y-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              <div className="space-y-1">
-                <h5 className="font-medium text-slate-800 dark:text-slate-200">Is my data secure?</h5>
-                <p>Yes. Your message is stored securely and is visible only to the MultiSarv team.</p>
-              </div>
+              {contact.faq.map((f) => (
+                <div key={f.q} className="space-y-1">
+                  <h5 className="font-medium text-slate-800 dark:text-slate-200">{f.q}</h5>
+                  <p>{f.a}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
