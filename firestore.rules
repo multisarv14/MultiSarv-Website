@@ -82,6 +82,16 @@ service cloud.firestore {
              data.published is bool;
     }
 
+    // Domain schema validation (extra fields allowed so core can add metadata)
+    function isValidDomain(data) {
+      return data.keys().hasAll(['name', 'description', 'icon', 'order', 'published']) &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.description is string && data.description.size() <= 300 &&
+             data.icon is string && data.icon.size() <= 50 &&
+             data.order is number &&
+             data.published is bool;
+    }
+
     // Contact Form schema validation
     function isValidContactForm(data) {
       return data.keys().hasAll(['name', 'email', 'message']) &&
@@ -137,6 +147,14 @@ service cloud.firestore {
     match /blogs/{blogId} {
       allow read: if true;
       allow create, update: if isAdmin() && isValidId(blogId) && isValidBlog(incoming());
+      allow delete: if isAdmin();
+    }
+
+    // Domains ("What we build"): the public can read only published ones; admin manages all.
+    // Public queries must filter where('published', '==', true).
+    match /domains/{domainId} {
+      allow read: if isAdmin() || (resource.data.published == true);
+      allow create, update: if isAdmin() && isValidId(domainId) && isValidDomain(incoming());
       allow delete: if isAdmin();
     }
 

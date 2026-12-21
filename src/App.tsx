@@ -7,6 +7,7 @@ import HomePage from "./pages/HomePage";
 // Route-level code splitting: only the home page ships in the main bundle.
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
 const ServiceDetailPage = lazy(() => import("./pages/ServiceDetailPage"));
+const WhatWeBuildPage = lazy(() => import("./pages/WhatWeBuildPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const BlogsPage = lazy(() => import("./pages/BlogsPage"));
 const CareersPage = lazy(() => import("./pages/CareersPage"));
@@ -55,6 +56,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:id" element={<ServiceDetailPage />} />
+            <Route path="/what-we-build" element={<WhatWeBuildPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/work" element={<Navigate to="/" replace />} />
             <Route path="/industries/*" element={<Navigate to="/" replace />} />

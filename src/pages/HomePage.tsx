@@ -2,11 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight, Globe, Smartphone, Cloud, Bot, Database, BarChart3, Users,
-  Search, PenTool, Hammer, Rocket, LifeBuoy, Home, Car, UtensilsCrossed, Landmark, GraduationCap, HeartPulse, ShoppingBag
+  Search, PenTool, Hammer, Rocket, LifeBuoy
 } from "lucide-react";
-
-const INDUSTRY_ICONS = { Home, Car, UtensilsCrossed, Landmark, Users, GraduationCap, HeartPulse, ShoppingBag };
-import { INDUSTRIES } from "../data/industries";
+import DomainGrid from "../components/DomainGrid";
+import { DEFAULT_DOMAINS } from "../data/domains";
+import { useDomains } from "../hooks/useDomains";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
 
@@ -89,6 +89,8 @@ function SectionHeading({ kicker, title, intro, tone = "blue" }: { kicker: strin
 
 export default function HomePage() {
   useSEO(PAGE_META["/"]);
+  const domains = useDomains();
+  const areaCount = (domains ?? DEFAULT_DOMAINS).length;
 
   return (
     <div>
@@ -133,7 +135,7 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 sm:divide-x divide-slate-700 text-center">
           {[
             { val: "15+", label: "solutions in development" },
-            { val: "8", label: "industries" },
+            { val: String(areaCount), label: "areas we are building in" },
           ].map((s) => (
             <div key={s.label} className="px-4">
               <div className="text-4xl sm:text-5xl font-display font-extrabold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">{s.val}</div>
@@ -161,23 +163,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* INDUSTRIES */}
-      <section id="industries" className="py-16 sm:py-20 bg-slate-100 dark:bg-slate-900/40 scroll-mt-32">
+      {/* WHAT WE BUILD (driven by the Firestore `domains` collection) */}
+      <section id="what-we-build" className="py-16 sm:py-20 bg-slate-100 dark:bg-slate-900/40 scroll-mt-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading tone="orange" kicker="Industries" title="Industries we serve" intro="Technology for organisations across a wide range of sectors." />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {INDUSTRIES.map((ind) => {
-              const Icon = INDUSTRY_ICONS[ind.icon];
-              return (
-                <div key={ind.id} className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-3">
-                  <div className="p-3 bg-orange-50 dark:bg-orange-950/20 text-orange-700 dark:text-orange-400 rounded-xl w-fit">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h4 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100">{ind.name}</h4>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{ind.line}</p>
-                </div>
-              );
-            })}
+          <SectionHeading tone="orange" kicker="What we build" title="Areas we are building in" intro="These are the areas MultiSarv is building in." />
+          <DomainGrid headingLevel="h4" />
+          <div className="text-center mt-10">
+            <Link to="/what-we-build" className="inline-flex items-center gap-2 font-semibold text-blue-700 dark:text-cyan-400 hover:underline">
+              <span>See what we build</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

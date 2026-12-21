@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail, MapPin, Shield, X } from "lucide-react";
 import logoMultiSarv from "../../assets/images/logo-multisarv.webp";
 import { ADDRESS_LINES } from "../../seo";
-import { INDUSTRIES } from "../../data/industries";
+import { useDomains } from "../../hooks/useDomains";
 import { SERVICES } from "../../data/services";
 
 // Terms modal embedded in footer
@@ -59,6 +59,7 @@ function TermsModal({ onClose }: { onClose: () => void }) {
 
 export default function Footer() {
   const [showTerms, setShowTerms] = useState(false);
+  const domains = useDomains();
 
   return (
     <>
@@ -79,12 +80,12 @@ export default function Footer() {
               <div className="text-sm text-slate-300 font-display">Innovate. Integrate. Inspire.</div>
             </div>
 
-            {/* Industries */}
+            {/* What we build */}
             <div className="lg:col-span-3">
-              <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Industries</h4>
+              <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">What we build</h4>
               <ul className="space-y-2 text-sm text-slate-300">
-                {INDUSTRIES.map((ind) => (
-                  <li key={ind.id}><Link to="/#industries" className="hover:text-cyan-400 hover:underline">{ind.name}</Link></li>
+                {(domains ?? []).map((d) => (
+                  <li key={d.id}><Link to="/what-we-build" className="hover:text-cyan-400 hover:underline">{d.name}</Link></li>
                 ))}
               </ul>
             </div>

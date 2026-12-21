@@ -68,7 +68,7 @@ export default function Header() {
         {/* Desktop nav */}
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
           {topLink("/", "Home")}
-          {topLink("/#industries", "Industries")}
+          {topLink("/what-we-build", "What we build")}
           {NAV_GROUPS.map((g) => (
             <div key={g.label} className="relative group">
               <button
@@ -127,7 +127,7 @@ export default function Header() {
       {mobileMenuOpen && (
         <nav aria-label="Mobile" className="lg:hidden bg-slate-900 border-t border-slate-800 max-h-[calc(100vh-5rem)] overflow-y-auto px-4 py-4 space-y-5">
           <div className="grid grid-cols-2 gap-2">
-            {[{ path: "/", label: "Home" }, { path: "/#industries", label: "Industries" }, { path: "/careers", label: "Careers" }].map((l) => (
+            {[{ path: "/", label: "Home" }, { path: "/what-we-build", label: "What we build" }, { path: "/careers", label: "Careers" }].map((l) => (
               <Link key={l.path} to={l.path} className={`px-4 py-3 rounded-lg text-base font-medium ${isActive(l.path) ? "bg-slate-800 text-cyan-400" : "text-slate-100 bg-slate-800/50"}`}>
                 {l.label}
               </Link>
