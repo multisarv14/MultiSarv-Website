@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { collection, onSnapshot } from "firebase/firestore";
+import { collection, onSnapshot, query, where } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { Blog } from "../types";
 
@@ -25,7 +25,7 @@ export function useBlogs() {
 
   useEffect(() => {
     const unsub = onSnapshot(
-      collection(db, "blogs"),
+      query(collection(db, "blogs"), where("published", "==", true)),
       (snapshot) => {
         const list: Blog[] = [];
         snapshot.forEach((d) => list.push({ id: d.id, ...d.data() } as Blog));
