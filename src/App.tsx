@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import Header from "./components/Layout/Header";
 import Footer from "./components/Layout/Footer";
 import HomePage from "./pages/HomePage";
+import ConsentBanner from "./components/ConsentBanner";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { SiteConfigProvider } from "./hooks/useSiteConfig";
 
 // Route-level code splitting: only the home page ships in the main bundle.
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
@@ -36,17 +39,21 @@ function PageFallback() {
 function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <Header />
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow">
         {children}
       </main>
       <Footer />
+      <ConsentBanner />
     </div>
   );
 }
 
 export default function App() {
   return (
+    <ErrorBoundary>
+    <SiteConfigProvider>
     <BrowserRouter>
       <ScrollToTop />
       <Layout>
@@ -75,5 +82,7 @@ export default function App() {
         </Suspense>
       </Layout>
     </BrowserRouter>
+    </SiteConfigProvider>
+    </ErrorBoundary>
   );
 }

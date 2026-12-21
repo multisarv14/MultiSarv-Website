@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, MapPin, Shield, X } from "lucide-react";
+import { Mail, MapPin, Phone, Shield, X } from "lucide-react";
 import logoMultiSarv from "../../assets/images/logo-multisarv.webp";
-import { ADDRESS_LINES } from "../../seo";
-import { INDUSTRIES } from "../../data/industries";
-import { SERVICES } from "../../data/services";
+import { useSiteConfig } from "../../hooks/useSiteConfig";
+import { openConsentPreferences } from "../../lib/consent";
+import SmartLink from "../SmartLink";
 
 // Terms modal embedded in footer
 function TermsModal({ onClose }: { onClose: () => void }) {
@@ -59,6 +59,7 @@ function TermsModal({ onClose }: { onClose: () => void }) {
 
 export default function Footer() {
   const [showTerms, setShowTerms] = useState(false);
+  const cfg = useSiteConfig();
 
   return (
     <>
@@ -70,76 +71,67 @@ export default function Footer() {
             {/* Brand */}
             <div className="space-y-4 sm:col-span-2 lg:col-span-4">
               <div className="flex items-center gap-3">
-                <img src={logoMultiSarv} alt="" width={64} height={64} loading="lazy" className="w-16 h-16 rounded-xl object-cover bg-white" />
-                <span className="font-display font-bold text-white text-2xl">MultiSarv</span>
+                <img src={cfg.logoUrl ?? logoMultiSarv} alt="" width={64} height={64} loading="lazy" className="w-16 h-16 rounded-xl object-cover bg-white" />
+                <span className="font-display font-bold text-white text-2xl">{cfg.siteName}</span>
               </div>
-              <p className="text-sm text-slate-300 max-w-sm leading-relaxed font-sans">
-                Custom software, mobile apps and cloud solutions for businesses in India.
-              </p>
-              <div className="text-sm text-slate-300 font-display">Innovate. Integrate. Inspire.</div>
+              <p className="text-sm text-slate-300 max-w-sm leading-relaxed font-sans">{cfg.description}</p>
+              <div className="text-sm text-slate-300 font-display">{cfg.tagline}</div>
+              {cfg.social.length > 0 && (
+                <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Social links">
+                  {cfg.social.map((s) => (
+                    <li key={s.path}><SmartLink to={s.path} className="hover:text-cyan-400 underline">{s.label}</SmartLink></li>
+                  ))}
+                </ul>
+              )}
             </div>
 
-            {/* Industries */}
-            <div className="lg:col-span-3">
-              <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Industries</h4>
-              <ul className="space-y-2 text-sm text-slate-300">
-                {INDUSTRIES.map((ind) => (
-                  <li key={ind.id}><Link to="/#industries" className="hover:text-cyan-400 hover:underline">{ind.name}</Link></li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Services */}
-            <div className="lg:col-span-2">
-              <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Services</h4>
-              <ul className="space-y-2 text-sm text-slate-300">
-                {SERVICES.slice(0, 6).map((s) => (
-                  <li key={s.id}><Link to={`/services/${s.id}`} className="hover:text-cyan-400 hover:underline">{s.name}</Link></li>
-                ))}
-                <li><Link to="/services" className="text-cyan-400 hover:underline">All services →</Link></li>
-              </ul>
-            </div>
-
-            {/* Company + Contact */}
-            <div className="lg:col-span-3 space-y-8">
-              <div>
-                <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Company</h4>
+            {/* Link columns (from navigation/main, never products) */}
+            {cfg.footer.map((col) => (
+              <div key={col.title} className="lg:col-span-2 min-w-0">
+                <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">{col.title}</h4>
                 <ul className="space-y-2 text-sm text-slate-300">
-                  <li><Link to="/about" className="hover:text-cyan-400 hover:underline">About Us</Link></li>
-                  <li><Link to="/careers" className="hover:text-cyan-400 hover:underline">Careers</Link></li>
-                  <li><Link to="/investors" className="hover:text-cyan-400 hover:underline">Investors</Link></li>
-                  <li><Link to="/blogs" className="hover:text-cyan-400 hover:underline">Blogs</Link></li>
-                  <li><Link to="/contact" className="hover:text-cyan-400 hover:underline">Contact Us</Link></li>
+                  {col.links.map((l, i) => (
+                    <li key={l.path + l.label + i}><SmartLink to={l.path} className="hover:text-cyan-400 hover:underline">{l.label}</SmartLink></li>
+                  ))}
                 </ul>
               </div>
-            <div>
+            ))}
+
+            {/* Contact */}
+            <div className="lg:col-span-2 min-w-0">
               <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Contact</h4>
               <ul className="space-y-3 text-sm text-slate-300">
-                <li className="flex items-start gap-2"><Mail className="w-4 h-4 mt-0.5 shrink-0 text-slate-300" /><a href="mailto:contact@multisarv.com" className="hover:text-cyan-400 break-all">contact@multisarv.com</a></li>
+                <li className="flex items-start gap-2"><Mail className="w-4 h-4 mt-0.5 shrink-0 text-slate-300" aria-hidden="true" /><a href={`mailto:${cfg.email}`} className="hover:text-cyan-400 break-all">{cfg.email}</a></li>
+                {cfg.phone && (
+                  <li className="flex items-start gap-2"><Phone className="w-4 h-4 mt-0.5 shrink-0 text-slate-300" aria-hidden="true" /><a href={`tel:${cfg.phone.replace(/[^\d+]/g, "")}`} className="hover:text-cyan-400 break-words">{cfg.phone}</a></li>
+                )}
                 <li className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-slate-300" />
-                  <address className="not-italic leading-relaxed">{ADDRESS_LINES.join(", ")}</address>
+                  <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-slate-300" aria-hidden="true" />
+                  <address className="not-italic leading-relaxed">{cfg.address}</address>
                 </li>
               </ul>
-            </div>
             </div>
 
           </div>
 
           <div className="pt-8 border-t border-slate-800 text-xs text-slate-300 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div>
-              <span>© {new Date().getFullYear()} MultiSarv Technologies Pvt. Ltd. All rights reserved.</span>
+              <span>© {new Date().getFullYear()} {cfg.siteName}. All rights reserved.</span>
             </div>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
               <button
+                type="button"
                 onClick={() => setShowTerms(true)}
-                className="hover:underline cursor-pointer focus:outline-none"
+                className="hover:underline cursor-pointer"
               >
                 Terms of Use
               </button>
               <Link to="/privacy" className="hover:underline cursor-pointer">
                 Privacy & Cookies Policies
               </Link>
+              <button type="button" onClick={openConsentPreferences} className="hover:underline cursor-pointer">
+                Cookie settings
+              </button>
             </div>
           </div>
 
