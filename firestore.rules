@@ -34,6 +34,19 @@ service cloud.firestore {
       );
     }
 
+    // Core super-admin: custom claim `coreAdmin: true` (set with the Admin SDK) or a UID
+    // in this allow-list. Independent of the legacy isAdmin() above.
+    function coreAdminUids() {
+      return [];
+    }
+
+    function isCoreAdmin() {
+      return isSignedIn() && (
+        request.auth.token.get('coreAdmin', false) == true ||
+        request.auth.uid in coreAdminUids()
+      );
+    }
+
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
@@ -119,18 +132,24 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Leads (contain customer PII: admin only)
+    // Leads (customer PII). Never created from a client: the callable Cloud Function
+    // writes them with the Admin SDK (bypasses rules).
+    //  - core admins (CMS): read, and change only status / deleted (soft delete, no hard delete).
+    //  - legacy admins (existing /admin page): keep read/update/delete of legacy-shaped leads.
     match /leads/{leadId} {
-      allow get, list: if isAdmin();
-      allow create: if isAdmin() && isValidId(leadId) && isValidLead(incoming());
-      allow update: if isAdmin() && isValidId(leadId) && isValidLead(incoming());
+      allow get, list: if isCoreAdmin() || isAdmin();
+      allow create: if false;
+      allow update: if (isCoreAdmin() &&
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'deleted']) &&
+                        incoming().status in ['new', 'contacted', 'closed'] &&
+                        incoming().deleted is bool)
+                    || (isAdmin() && isValidId(leadId) && isValidLead(incoming()));
       allow delete: if isAdmin();
     }
 
-    // Products (read is public, write is admin-only)
+    // Products (no client reads this collection; admin-only, no public read)
     match /products/{productId} {
-      allow read: if true;
-      allow write: if isAdmin();
+      allow read, write: if isAdmin();
     }
 
     // Blogs
@@ -152,9 +171,46 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Audit Logs
+    // ---- Website CMS (W03) -------------------------------------------------
+    // Public site content: the ONLY world-readable CMS data. Written only by the
+    // publish Cloud Function (Admin SDK), never by a client.
+    match /publicContent/{document=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Draft/editor data: core admins only.
+    match /siteSettings/{docId} {
+      allow read, write: if isCoreAdmin();
+    }
+    match /navigation/{docId} {
+      allow read, write: if isCoreAdmin();
+    }
+    match /pages/{slug} {
+      allow read: if isCoreAdmin();
+      allow create, update: if isCoreAdmin() && isValidId(slug) &&
+                               incoming().status in ['draft', 'published'];
+      allow delete: if isCoreAdmin();
+    }
+    match /domains/{id} {
+      allow read, write: if isCoreAdmin();
+    }
+    match /team/{id} {
+      allow read, write: if isCoreAdmin();
+    }
+    match /media/{id} {
+      allow read, write: if isCoreAdmin();
+    }
+    // Snapshots are written by the publish function only; immutable for clients.
+    match /pageVersions/{id} {
+      allow read: if isCoreAdmin();
+      allow write: if false;
+    }
+
+    // Audit Logs. Core-admin read; new-style entries (userId, action, target, before,
+    // after, at) are written by Cloud Functions. Legacy admin page still appends its own.
     match /auditLogs/{logId} {
-      allow read: if isAdmin();
+      allow read: if isCoreAdmin() || isAdmin();
       allow create: if isAdmin() && isValidId(logId) && isValidAuditLog(incoming());
       allow update, delete: if false; // Audit logs must be immutable
     }

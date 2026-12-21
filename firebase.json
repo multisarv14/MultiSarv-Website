@@ -52,7 +52,12 @@
   "firestore": [
     {
       "database": "ai-studio-1ea9ea92-0159-4611-b3c6-b1bf4de0d59e",
-      "rules": "firestore.rules"
+      "rules": "firestore.rules",
+      "indexes": "firestore.indexes.json"
     }
-  ]
+  ],
+  "emulators": {
+    "firestore": { "port": 8080 },
+    "singleProjectMode": true
+  }
 }
