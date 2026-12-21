@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Send, Mail, MapPin, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
 import { useSEO } from "../hooks/useSEO";
 import { PAGE_META, ADDRESS_LINES } from "../seo";
@@ -12,6 +12,7 @@ export default function ContactPage() {
   const initialMessage = interest ? `I'm interested in ${interest.slice(0, 100)}. ` : "";
 
   const [form, setForm] = useState({ name: "", email: "", message: initialMessage });
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<{ loading: boolean; success: boolean; error: string | null }>({
     loading: false, success: false, error: null
   });
@@ -22,6 +23,7 @@ export default function ContactPage() {
       setStatus({ loading: false, success: false, error: "Please fill out all required fields." });
       return;
     }
+    if (!consent) { setStatus({ loading: false, success: false, error: "Please tick the consent box to continue." }); return; }
     if (form.name.length > 100) { setStatus({ loading: false, success: false, error: "Name must be 100 characters or less." }); return; }
     if (form.email.length > 100) { setStatus({ loading: false, success: false, error: "Email must be 100 characters or less." }); return; }
     if (form.message.length > 2000) { setStatus({ loading: false, success: false, error: "Message must be 2000 characters or less." }); return; }
@@ -40,6 +42,7 @@ export default function ContactPage() {
         createdAt: new Date().toISOString()
       });
       setForm({ name: "", email: "", message: "" });
+      setConsent(false);
       setStatus({ loading: false, success: true, error: null });
     } catch (err) {
       console.error("Contact form submit failed:", err);
@@ -116,6 +119,14 @@ export default function ContactPage() {
                   <span className="text-xs font-mono text-slate-600 dark:text-slate-400">{form.message.length} / 2000</span>
                 </div>
                 <textarea id="contact-message" name="message" required maxLength={2000} rows={5} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Tell us which service you are interested in and what you need..." className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-100 dark:border-slate-800 rounded-xl px-4 py-3 placeholder:text-slate-400 text-sm outline-none focus:border-cyan-500 text-slate-900 dark:text-white transition-all resize-none" />
+              </div>
+              <div className="flex items-start gap-3">
+                <input id="contact-consent" name="consent" type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-cyan-500" />
+                <label htmlFor="contact-consent" className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  I agree to MultiSarv using my details to reply to this message, as described in the{" "}
+                  <Link to="/privacy" target="_blank" className="underline text-blue-700 dark:text-cyan-400">Privacy Policy</Link> and{" "}
+                  <Link to="/terms" target="_blank" className="underline text-blue-700 dark:text-cyan-400">Terms of Use</Link>. <span className="text-red-500">*</span>
+                </label>
               </div>
               <button
                 type="submit"

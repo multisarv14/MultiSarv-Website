@@ -146,6 +146,12 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Legal pages (Privacy Policy / Terms of Use), edited in core
+    match /legalPages/{pageId} {
+      allow read: if true;
+      allow write: if isAdmin() && pageId in ['privacy', 'terms'];
+    }
+
     // General settings config
     match /settings/{docId} {
       allow read: if isSignedIn();

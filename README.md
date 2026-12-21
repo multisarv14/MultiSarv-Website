@@ -26,6 +26,7 @@ firebase deploy --only firestore:rules --project gen-lang-client-0137412133
 
 - `src/data/services.ts` — services shown on the site
 - `src/data/master-data.ts` — per-app privacy policy data only (`/privacy/:id`); products are not shown on the site until launch
+- `src/data/legal.ts` — built-in **DRAFT** Privacy Policy and Terms of Use, shown until a page is published in core (Firestore `legalPages/privacy` and `legalPages/terms`: `title`, `contentHtml`, `lastUpdated`, `published`). HTML is sanitized by `src/lib/sanitize.ts`. **The owner's CA/lawyer must review and approve both texts before launch (W22). Not legal advice.** Deploy `firestore.rules` for the `legalPages` read rule.
 - `src/seo.ts` — page titles and descriptions (used by pages and by `scripts/prerender.mjs`)
 - `public/` — favicon, social share image, `robots.txt`
 - `/admin` — contact inquiries and leads (Google sign-in; admin access is enforced by Firestore rules)

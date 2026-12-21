@@ -1,7 +1,7 @@
 // Shared SEO constants. Also imported by scripts/prerender.mjs at build time,
 // so keep this file free of browser-only code.
 export const SITE_NAME = "MultiSarv";
-export const COMPANY_NAME = "MultiSarv Technologies Pvt. Ltd.";
+export const COMPANY_NAME = "MultiSarv";
 export const SITE_URL = "https://multisarv.com";
 export const TAGLINE = "Innovate. Integrate. Inspire.";
 export const DEFAULT_TITLE = `${SITE_NAME} | ${TAGLINE}`;
@@ -57,8 +57,12 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "Contact MultiSarv about a custom software project. Email contact@multisarv.com or visit our office in Kasba Peth, Pune.",
   },
   "/privacy": {
-    title: "Privacy & Cookies Policies",
-    description: "Review MultiSarv's privacy practices and cookies policy.",
+    title: "Privacy Policy",
+    description: "How MultiSarv collects, uses and protects personal data, and your rights over it.",
+  },
+  "/terms": {
+    title: "Terms of Use",
+    description: "The terms that apply to your use of the MultiSarv website.",
   },
   "/admin": {
     title: "Admin Dashboard",
