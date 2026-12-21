@@ -128,18 +128,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* STATS STRIP */}
-      <section aria-label="At a glance" className="bg-slate-900 border-y border-slate-800 text-white">
-        <div className="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 sm:divide-x divide-slate-700 text-center">
-          {[
-            { val: "15+", label: "solutions in development" },
-            { val: "8", label: "industries" },
-          ].map((s) => (
-            <div key={s.label} className="px-4">
-              <div className="text-4xl sm:text-5xl font-display font-extrabold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">{s.val}</div>
-              <div className="text-base text-slate-200 mt-1">{s.label}</div>
-            </div>
-          ))}
+      {/* EARLY ACCESS NOTE (replaces former stats strip) */}
+      <section aria-label="Early access" className="bg-slate-900 border-y border-slate-800 text-white">
+        <div className="max-w-5xl mx-auto px-4 py-8 text-center">
+          <p className="text-lg sm:text-xl font-display font-semibold text-slate-100">We are building. Early access coming soon.</p>
         </div>
       </section>
 

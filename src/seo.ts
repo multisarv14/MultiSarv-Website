@@ -1,7 +1,10 @@
 // Shared SEO constants. Also imported by scripts/prerender.mjs at build time,
 // so keep this file free of browser-only code.
 export const SITE_NAME = "MultiSarv";
-export const COMPANY_NAME = "MultiSarv Technologies Pvt. Ltd.";
+// Pre-launch lock (ticket W01/W22): while false, every page is noindex,nofollow,
+// robots.txt disallows everything and no sitemap is written. Flip to true only
+// after the owner approves launch, and change public/robots.txt at the same time.
+export const SITE_LIVE = false;
 export const SITE_URL = "https://multisarv.com";
 export const TAGLINE = "Innovate. Integrate. Inspire.";
 export const DEFAULT_TITLE = `${SITE_NAME} | ${TAGLINE}`;
@@ -60,6 +63,10 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: "Privacy & Cookies Policies",
     description: "Review MultiSarv's privacy practices and cookies policy.",
   },
+  "/terms": {
+    title: "Terms of Use",
+    description: "Read the terms of use for MultiSarv.",
+  },
   "/admin": {
     title: "Admin Dashboard",
     description: "MultiSarv administration.",
@@ -75,14 +82,4 @@ export const NOT_FOUND_META: PageMeta = {
 
 export function serviceMeta(s: { name: string; shortDesc: string }): PageMeta {
   return { title: `${s.name} — MultiSarv Services`, description: s.shortDesc };
-}
-
-// Per-app privacy policies stay reachable (published apps link to them) but are
-// kept out of search results and the sitemap.
-export function privacyMeta(p: { name: string }): PageMeta {
-  return {
-    title: `${p.name} — Privacy Policy`,
-    description: `Read the privacy policy for ${p.name} by MultiSarv.`,
-    noindex: true,
-  };
 }

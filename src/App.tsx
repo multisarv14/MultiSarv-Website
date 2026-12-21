@@ -14,6 +14,7 @@ const InvestorsPage = lazy(() => import("./pages/InvestorsPage"));
 const BlogDetailPage = lazy(() => import("./pages/BlogDetailPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const TermsPage = lazy(() => import("./pages/TermsPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
@@ -62,13 +63,14 @@ export default function App() {
             <Route path="/investors" element={<InvestorsPage />} />
             <Route path="/blogs" element={<BlogsPage />} />
             <Route path="/blogs/:id" element={<BlogDetailPage />} />
-            {/* Products, pricing and case studies are hidden until launch. */}
+            {/* Removed pages redirect to home until launch. */}
             <Route path="/products/*" element={<Navigate to="/" replace />} />
             <Route path="/pricing" element={<Navigate to="/" replace />} />
             <Route path="/case-studies" element={<Navigate to="/" replace />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
-            <Route path="/privacy/:id" element={<PrivacyPage />} />
+            <Route path="/privacy/*" element={<Navigate to="/" replace />} />
+            <Route path="/terms" element={<TermsPage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

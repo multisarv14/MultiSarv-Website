@@ -15,7 +15,6 @@ const result = await build({
   stdin: {
     contents: `
       export * from "./src/seo";
-      export { ALL_PRODUCTS } from "./src/data/master-data";
       export { SERVICES } from "./src/data/services";
     `,
     resolveDir: root,
@@ -33,12 +32,11 @@ await writeFile(tmpFile, result.outputFiles[0].text);
 const data = await import(pathToFileURL(tmpFile).href);
 await rm(tmpFile);
 
-const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, serviceMeta, privacyMeta, ALL_PRODUCTS, SERVICES } = data;
+const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, serviceMeta, SERVICES, SITE_LIVE } = data;
 
 const routes = [
   ...Object.entries(PAGE_META).map(([route, meta]) => ({ route, meta })),
   ...SERVICES.map((s) => ({ route: `/services/${s.id}`, meta: serviceMeta(s) })),
-  ...ALL_PRODUCTS.map((p) => ({ route: `/privacy/${p.id}`, meta: privacyMeta(p) })),
 ];
 
 const template = await readFile(path.join(dist, "index.html"), "utf8");
@@ -57,7 +55,7 @@ function render({ title, description, noindex }, url) {
   let html = template;
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${t}</title>`);
   html = replaceOnce(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${d}" />`);
-  html = replaceOnce(html, /<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${noindex ? "noindex, nofollow" : "index, follow"}" />`);
+  html = replaceOnce(html, /<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${noindex || !SITE_LIVE ? "noindex, nofollow" : "index, follow"}" />`);
   html = replaceOnce(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${t}" />`);
   html = replaceOnce(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${d}" />`);
   html = replaceOnce(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${t}" />`);
@@ -81,6 +79,7 @@ for (const { route, meta } of routes) {
 
 await writeFile(path.join(dist, "404.html"), render(NOT_FOUND_META, null));
 
+// Pre-launch: no sitemap is published while the site is locked (see SITE_LIVE in src/seo.ts).
 const today = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -90,6 +89,6 @@ ${routes
   .join("\n")}
 </urlset>
 `;
-await writeFile(path.join(dist, "sitemap.xml"), sitemap);
+if (SITE_LIVE) await writeFile(path.join(dist, "sitemap.xml"), sitemap);
 
-console.log(`prerender: wrote ${routes.length} pages, 404.html and sitemap.xml`);
+console.log(`prerender: wrote ${routes.length} pages, 404.html${SITE_LIVE ? " and sitemap.xml" : " (site locked: noindex, no sitemap)"}`);
