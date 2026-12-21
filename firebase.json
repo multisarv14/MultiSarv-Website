@@ -49,6 +49,9 @@
       }
     ]
   },
+  "functions": [
+    { "source": "functions", "codebase": "default", "ignore": ["node_modules", "test", "*.test.js"] }
+  ],
   "firestore": [
     {
       "database": "ai-studio-1ea9ea92-0159-4611-b3c6-b1bf4de0d59e",

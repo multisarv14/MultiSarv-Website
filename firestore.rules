@@ -119,7 +119,10 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Leads (contain customer PII: admin only)
+    // Server-only collections (rateLimits, mail, domains, siteSettings) have no match here, so the
+    // default-deny rule applies; the Cloud Functions use the Admin SDK, which bypasses rules.
+
+    // Leads (contain customer PII: admin only). Public leads are created by the submitLead function.
     match /leads/{leadId} {
       allow get, list: if isAdmin();
       allow create: if isAdmin() && isValidId(leadId) && isValidLead(incoming());
@@ -142,7 +145,8 @@ service cloud.firestore {
 
     // Contact Forms
     match /contactForms/{docId} {
-      allow create: if isValidId(docId) && isValidContactForm(incoming());
+      // The browser no longer writes here: the submitLead Cloud Function stores leads.
+      allow create: if false;
       allow read, update, delete: if isAdmin();
     }
 
