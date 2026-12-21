@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import Header from "./components/Layout/Header";
 import Footer from "./components/Layout/Footer";
 import HomePage from "./pages/HomePage";
+import ConsentBanner from "./components/ConsentBanner";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { SiteConfigProvider } from "./hooks/useSiteConfig";
 
 // Route-level code splitting: only the home page ships in the main bundle.
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
@@ -42,12 +45,15 @@ function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <ConsentBanner />
     </div>
   );
 }
 
 export default function App() {
   return (
+    <ErrorBoundary>
+    <SiteConfigProvider>
     <BrowserRouter>
       <ScrollToTop />
       <Layout>
@@ -76,5 +82,7 @@ export default function App() {
         </Suspense>
       </Layout>
     </BrowserRouter>
+    </SiteConfigProvider>
+    </ErrorBoundary>
   );
 }
