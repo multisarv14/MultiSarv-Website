@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-route
 import Header from "./components/Layout/Header";
 import Footer from "./components/Layout/Footer";
 import HomePage from "./pages/HomePage";
+import { ToastProvider } from "./components/ui/Toast";
 
 // Route-level code splitting: only the home page ships in the main bundle.
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
@@ -15,6 +16,7 @@ const BlogDetailPage = lazy(() => import("./pages/BlogDetailPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
+const DesignPreviewPage = lazy(() => import("./pages/DesignPreviewPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 function ScrollToTop() {
@@ -35,9 +37,10 @@ function PageFallback() {
 
 function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
+    <div className="min-h-screen flex flex-col bg-white text-slate-950">
+      <a href="#main-content" className="skip-link">Skip to content</a>
       <Header />
-      <main className="flex-grow">
+      <main id="main-content" className="flex-grow">
         {children}
       </main>
       <Footer />
@@ -49,6 +52,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <ToastProvider>
       <Layout>
         <Suspense fallback={<PageFallback />}>
           <Routes>
@@ -70,10 +74,12 @@ export default function App() {
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/privacy/:id" element={<PrivacyPage />} />
             <Route path="/admin" element={<AdminPage />} />
+            <Route path="/design-preview" element={<DesignPreviewPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </Layout>
+      </ToastProvider>
     </BrowserRouter>
   );
 }

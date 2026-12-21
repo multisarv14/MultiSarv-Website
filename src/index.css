@@ -1,116 +1,138 @@
 @import "tailwindcss";
 
+/* ONE light theme. The `dark:` variant is bound to a class that is never set, so the
+   site never switches to a dark scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Design tokens ----------------------------------------------------------------
+   The theme colours below are defaults. src/lib/theme.ts overwrites them from Firestore
+   siteSettings/theme (accent, primary, background, text), so core can change them without
+   a deploy. The blue/cyan/orange utilities, buttons and focus rings are all derived from
+   --accent, so one change updates the whole site. */
+:root {
+  color-scheme: light;
+  --accent: #1d4ed8;          /* ONE accent colour (white text on it is AA: 6.7:1) */
+  --accent-contrast: #ffffff; /* text colour used on top of the accent */
+  --primary: #0b1b3a;         /* deep navy: dark sections, header, footer */
+  --background: #ffffff;
+  --text: #0b1b3a;
+
+  --container: 75rem;         /* 1200px max content width */
+  --gutter: 1rem;             /* page gutter, grows at sm/lg */
+  --radius: 0.75rem;
+  --section-y: clamp(3rem, 2rem + 4vw, 6rem);
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-6: 1.5rem;  --space-8: 2rem;   --space-12: 3rem;   --space-16: 4rem;
+
+  /* Responsive type scale */
+  --fs-display: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  --fs-h1: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --fs-h2: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --fs-h3: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+}
+
+@media (min-width: 640px) { :root { --gutter: 1.5rem; } }
+@media (min-width: 1024px) { :root { --gutter: 2rem; } }
+
 @theme {
+  /* Max 2 fonts: Inter (body) + Space Grotesk (headlines). "mono" reuses the body font. */
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-blue-50: #eff6ff;
-  --color-blue-100: #dbeafe;
-  --color-blue-200: #bfdbfe;
-  --color-blue-300: #93c5fd;
-  --color-blue-400: #5ea3ff;
-  --color-blue-500: #2b8dff;
-  --color-blue-600: #1677ff;
-  --color-blue-700: #0f5fd0;
-  --color-blue-800: #154b9f;
-  --color-blue-900: #1a3d7e;
-  --color-blue-950: #0b244a;
+  /* blue, cyan and orange are all the single accent, so existing utilities follow it. */
+  --color-blue-50: color-mix(in oklab, var(--accent) 7%, white);
+  --color-blue-100: color-mix(in oklab, var(--accent) 14%, white);
+  --color-blue-200: color-mix(in oklab, var(--accent) 28%, white);
+  --color-blue-300: color-mix(in oklab, var(--accent) 48%, white);
+  --color-blue-400: color-mix(in oklab, var(--accent) 68%, white);
+  --color-blue-500: color-mix(in oklab, var(--accent) 85%, white);
+  --color-blue-600: var(--accent);
+  --color-blue-700: color-mix(in oklab, var(--accent) 85%, black);
+  --color-blue-800: color-mix(in oklab, var(--accent) 70%, black);
+  --color-blue-900: color-mix(in oklab, var(--accent) 55%, black);
+  --color-blue-950: color-mix(in oklab, var(--accent) 38%, black);
 
-  --color-cyan-50: #ecfdff;
-  --color-cyan-100: #cffafe;
-  --color-cyan-200: #a5f3fc;
-  --color-cyan-300: #67e8f9;
-  --color-cyan-400: #35d8ff;
-  --color-cyan-500: #1ec8ff;
-  --color-cyan-600: #0ca9df;
-  --color-cyan-700: #0f87b5;
-  --color-cyan-800: #176e93;
-  --color-cyan-900: #155a78;
-  --color-cyan-950: #0c3c53;
+  --color-cyan-50: color-mix(in oklab, var(--accent) 7%, white);
+  --color-cyan-100: color-mix(in oklab, var(--accent) 14%, white);
+  --color-cyan-200: color-mix(in oklab, var(--accent) 28%, white);
+  --color-cyan-300: color-mix(in oklab, var(--accent) 48%, white);
+  --color-cyan-400: color-mix(in oklab, var(--accent) 68%, white);
+  --color-cyan-500: color-mix(in oklab, var(--accent) 85%, white);
+  --color-cyan-600: var(--accent);
+  --color-cyan-700: color-mix(in oklab, var(--accent) 85%, black);
+  --color-cyan-800: color-mix(in oklab, var(--accent) 70%, black);
+  --color-cyan-900: color-mix(in oklab, var(--accent) 55%, black);
+  --color-cyan-950: color-mix(in oklab, var(--accent) 38%, black);
 
-  --color-orange-50: #fff7ed;
-  --color-orange-100: #ffedd5;
-  --color-orange-200: #fed7aa;
-  --color-orange-300: #fdba74;
-  --color-orange-400: #ffc107;
-  --color-orange-500: #ff9800;
-  --color-orange-600: #ea7e00;
-  --color-orange-700: #c25f00;
-  --color-orange-800: #9a4b08;
-  --color-orange-900: #7c3f0d;
-  --color-orange-950: #4a2207;
+  --color-orange-50: color-mix(in oklab, var(--accent) 7%, white);
+  --color-orange-100: color-mix(in oklab, var(--accent) 14%, white);
+  --color-orange-200: color-mix(in oklab, var(--accent) 28%, white);
+  --color-orange-300: color-mix(in oklab, var(--accent) 48%, white);
+  --color-orange-400: color-mix(in oklab, var(--accent) 68%, white);
+  --color-orange-500: color-mix(in oklab, var(--accent) 85%, white);
+  --color-orange-600: var(--accent);
+  --color-orange-700: color-mix(in oklab, var(--accent) 85%, black);
+  --color-orange-800: color-mix(in oklab, var(--accent) 70%, black);
+  --color-orange-900: color-mix(in oklab, var(--accent) 55%, black);
+  --color-orange-950: color-mix(in oklab, var(--accent) 38%, black);
 
-  --color-slate-50: #f5f7fa;
-  --color-slate-100: #ecf1f6;
-  --color-slate-200: #d8e0ea;
-  --color-slate-300: #b6c3d2;
-  --color-slate-400: #8fa1b5;
-  --color-slate-500: #6f839a;
-  --color-slate-600: #566b83;
-  --color-slate-700: #44576c;
-  --color-slate-800: #324356;
-  --color-slate-900: #27384a;
-  --color-slate-950: #1f2937;
+  --color-slate-50: #f4f7fb;
+  --color-slate-100: #e8eef6;
+  --color-slate-200: #d3deec;
+  --color-slate-300: #b2c3da;
+  --color-slate-400: #566b83;
+  --color-slate-500: #44576c;
+  --color-slate-600: #3a4d68;
+  --color-slate-700: #2d4163;
+  --color-slate-800: #1b3158;
+  --color-slate-900: #11264b;
+  --color-slate-950: var(--primary);
 }
 
 body {
-  background:
-    radial-gradient(1200px 520px at -5% 100%, color-mix(in srgb, var(--color-cyan-300) 15%, transparent), transparent 65%),
-    radial-gradient(1200px 520px at 105% 0%, color-mix(in srgb, var(--color-orange-300) 18%, transparent), transparent 65%),
-    linear-gradient(180deg, #ffffff 0%, var(--color-slate-50) 100%);
-  color: var(--color-slate-950);
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-sans);
 }
 
-.brand-gradient {
-  background: linear-gradient(90deg, var(--color-blue-600), var(--color-cyan-500), var(--color-orange-500));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+h1, h2, h3 { text-wrap: balance; }
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.on-dark :focus-visible, .bg-slate-950 :focus-visible, .bg-slate-900 :focus-visible { outline-color: #ffffff; }
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: 0.5rem; top: -4rem; z-index: 100;
+  background: var(--accent); color: var(--accent-contrast);
+  padding: 0.75rem 1rem; border-radius: 0.5rem; font-weight: 600;
+}
+.skip-link:focus { top: 0.5rem; }
+
+/* ---- Layout helpers ---- */
+.ds-container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.ds-section { padding-block: var(--section-y); }
+
+/* ---- Motion: subtle fade/slide on scroll only ---- */
+.reveal { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@keyframes ds-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.ds-skeleton { animation: ds-shimmer 1.6s ease-in-out infinite; }
+@keyframes ds-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ds-toast { animation: ds-toast-in 0.25s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .ds-skeleton, .ds-toast { animation: none; }
+  html { scroll-behavior: auto; }
 }
 
 /* Custom scrollbar styling */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 4px;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
-}
-
-/* Animations helper */
-@keyframes pulse-slow {
-  0%, 100% { transform: scale(1); opacity: 0.2; }
-  50% { transform: scale(1.05); opacity: 0.4; }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Contrast: the mid-grey utilities are too faint on the white page background in the
-   light scheme, so darken them there. Dark-background sections use slate-300 and up. */
-@media not (prefers-color-scheme: dark) {
-  :root {
-    --color-slate-400: #566b83;
-    --color-slate-500: #44576c;
-  }
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); }
+::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.3); }

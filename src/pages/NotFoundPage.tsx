@@ -9,7 +9,7 @@ export default function NotFoundPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-24 text-center space-y-6">
-      <div className="text-6xl font-display font-extrabold bg-gradient-to-r from-blue-400 via-cyan-400 to-orange-400 bg-clip-text text-transparent">404</div>
+      <div className="text-6xl font-display font-extrabold text-blue-700">404</div>
       <h1 className="text-3xl font-display font-bold text-slate-950 dark:text-white">Page not found</h1>
       <p className="text-slate-500">The page you're looking for doesn't exist or has moved.</p>
       <div className="flex flex-wrap justify-center gap-3">

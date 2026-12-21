@@ -152,6 +152,13 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Site settings incl. siteSettings/theme (colours): public read so the website can
+    // theme itself, admin-only write.
+    match /siteSettings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Audit Logs
     match /auditLogs/{logId} {
       allow read: if isAdmin();

@@ -60,6 +60,11 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: "Privacy & Cookies Policies",
     description: "Review MultiSarv's privacy practices and cookies policy.",
   },
+  "/design-preview": {
+    title: "Design Preview",
+    description: "Internal preview of the MultiSarv design system components.",
+    noindex: true,
+  },
   "/admin": {
     title: "Admin Dashboard",
     description: "MultiSarv administration.",

@@ -38,7 +38,7 @@ const TECH = [
 function HeroVisual() {
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
-      <div className="absolute -inset-6 bg-gradient-to-tr from-blue-600/30 via-cyan-500/10 to-orange-500/20 blur-3xl rounded-full" />
+      <div className="absolute -inset-6 bg-blue-600/20 blur-3xl rounded-full" />
       <div className="relative rounded-2xl border border-slate-700 bg-slate-900/90 shadow-2xl shadow-blue-900/30 overflow-hidden">
         <div className="flex items-center gap-1.5 px-4 py-3 border-b border-slate-800 bg-slate-900">
           <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
@@ -61,7 +61,7 @@ function HeroVisual() {
           <div className="col-span-3 rounded-xl bg-slate-800/70 border border-slate-700/60 p-4">
             <div className="flex items-end gap-2 h-28">
               {[40, 62, 48, 80, 58, 92, 70, 100].map((h, i) => (
-                <div key={i} style={{ height: `${h}%` }} className="flex-1 rounded-t bg-gradient-to-t from-blue-600 via-cyan-500 to-cyan-300" />
+                <div key={i} style={{ height: `${h}%` }} className="flex-1 rounded-t bg-blue-600" />
               ))}
             </div>
           </div>
@@ -71,7 +71,7 @@ function HeroVisual() {
         <Smartphone className="w-5 h-5 text-orange-400" />
         <div className="h-2 w-full rounded bg-slate-600" />
         <div className="h-2 w-2/3 rounded bg-slate-700" />
-        <div className="h-8 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500" />
+        <div className="h-8 rounded-lg bg-blue-600" />
       </div>
     </div>
   );
@@ -103,7 +103,7 @@ export default function HomePage() {
             </span>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight leading-tight">
               Technology that powers{" "}
-              <span className="bg-gradient-to-r from-blue-400 via-cyan-400 to-orange-400 bg-clip-text text-transparent">modern business</span>
+              <span className="text-blue-400">modern business</span>
             </h1>
             <p className="max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-slate-300 leading-relaxed font-sans">
               MultiSarv designs and builds web, mobile, cloud and AI solutions for organisations across industries in India.
@@ -111,7 +111,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4 pt-2">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 transition-all text-white"
+                className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-xl font-bold uppercase tracking-wider text-sm flex items-center justify-center gap-2 transition-colors text-[var(--accent-contrast)]"
               >
                 <span>Talk to Our Team</span>
                 <ArrowRight className="w-4 h-4" />
@@ -136,7 +136,7 @@ export default function HomePage() {
             { val: "8", label: "industries" },
           ].map((s) => (
             <div key={s.label} className="px-4">
-              <div className="text-4xl sm:text-5xl font-display font-extrabold bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">{s.val}</div>
+              <div className="text-4xl sm:text-5xl font-display font-extrabold text-blue-300">{s.val}</div>
               <div className="text-base text-slate-200 mt-1">{s.label}</div>
             </div>
           ))}
@@ -226,7 +226,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-r from-blue-700 to-cyan-600 text-white py-14 px-4">
+      <section className="bg-blue-700 text-white py-14 px-4">
         <div className="max-w-3xl mx-auto text-center space-y-5">
           <h3 className="text-2xl sm:text-3xl font-display font-bold">Have a project in mind?</h3>
           <p className="text-blue-50 text-base">Tell us what you need and our team will get back to you.</p>

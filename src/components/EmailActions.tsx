@@ -24,7 +24,7 @@ export default function EmailActions({ to, subject, body, primaryLabel }: Props)
           href={gmailHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-sm uppercase tracking-wider px-8 py-4 rounded-xl transition-all"
+          className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-[var(--accent-contrast)] font-bold text-sm uppercase tracking-wider px-8 py-4 rounded-xl transition-all"
         >
           <Mail className="w-4 h-4" />
           <span>{primaryLabel}</span>

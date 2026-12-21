@@ -107,7 +107,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <Link
             to="/contact"
-            className="hidden sm:inline-flex bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-sm px-5 py-2.5 rounded-lg transition-all"
+            className="hidden sm:inline-flex bg-blue-600 hover:bg-blue-700 text-[var(--accent-contrast)] font-bold text-sm px-5 py-2.5 rounded-lg transition-all"
           >
             Contact Us
           </Link>
@@ -135,7 +135,7 @@ export default function Header() {
           </div>
           {NAV_GROUPS.map((g) => (
             <div key={g.label}>
-              <div className="px-1 pb-2 text-xs font-mono font-bold uppercase tracking-widest text-slate-400">{g.label}</div>
+              <div className="px-1 pb-2 text-xs font-bold uppercase tracking-widest text-slate-300">{g.label}</div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
                 {g.links.map((l) => (
                   <Link key={l.path} to={l.path} className={`px-3 py-2.5 rounded-lg text-sm ${isActive(l.path) ? "bg-slate-800 text-cyan-400" : "text-slate-200 hover:bg-slate-800"}`}>
@@ -145,7 +145,7 @@ export default function Header() {
               </div>
             </div>
           ))}
-          <Link to="/contact" className="block text-center bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-base px-5 py-3 rounded-lg">
+          <Link to="/contact" className="block text-center bg-blue-600 hover:bg-blue-700 text-[var(--accent-contrast)] font-bold text-base px-5 py-3 rounded-lg">
             Contact Us
           </Link>
         </nav>

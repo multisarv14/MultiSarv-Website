@@ -18,7 +18,7 @@ export default function AboutPage() {
       </div>
 
       {/* Company Story */}
-      <div className="bg-gradient-to-tr from-slate-900 to-slate-950 text-white rounded-3xl p-8 sm:p-12 border border-slate-800 space-y-6">
+      <div className="bg-slate-950 text-white rounded-3xl p-8 sm:p-12 border border-slate-800 space-y-6">
         <div className="max-w-3xl">
           <span className="text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">Our Story</span>
           <h2 className="text-2xl sm:text-3xl font-display font-bold mt-2 mb-4">Built in India. Engineered for Scale.</h2>
