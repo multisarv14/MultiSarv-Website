@@ -66,10 +66,10 @@ export default function ContactPage() {
         {/* Form */}
         <div className="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
           <div className="border-b border-slate-50 dark:border-slate-800/80 pb-4">
-            <h3 className="font-display font-semibold text-lg text-slate-950 dark:text-white flex items-center gap-2">
+            <h2 className="font-display font-semibold text-lg text-slate-950 dark:text-white flex items-center gap-2">
               <Send className="w-5 h-5 text-cyan-500" />
               <span>Send us a message</span>
-            </h3>
+            </h2>
             <p className="text-xs text-slate-400 mt-0.5">Fields marked * are required.</p>
           </div>
 
@@ -79,7 +79,7 @@ export default function ContactPage() {
                 <CheckCircle className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h4 className="font-display font-bold text-slate-950 dark:text-white text-base">Message sent</h4>
+                <h3 className="font-display font-bold text-slate-950 dark:text-white text-base">Message sent</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm mx-auto">
                   Thank you for contacting MultiSarv. Our team will get back to you shortly.
                 </p>
@@ -156,10 +156,10 @@ export default function ContactPage() {
             </div>
           </div>
           <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 rounded-3xl space-y-4 font-sans">
-            <h4 className="font-display font-semibold text-sm text-slate-950 dark:text-white">FAQ</h4>
+            <h2 className="font-display font-semibold text-sm text-slate-950 dark:text-white">FAQ</h2>
             <div className="space-y-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               <div className="space-y-1">
-                <h5 className="font-medium text-slate-800 dark:text-slate-200">Is my data secure?</h5>
+                <h3 className="font-medium text-slate-800 dark:text-slate-200">Is my data secure?</h3>
                 <p>Yes. Your message is stored securely and is visible only to the MultiSarv team.</p>
               </div>
             </div>

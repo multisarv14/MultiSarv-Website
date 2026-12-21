@@ -80,8 +80,8 @@ function HeroVisual() {
 function SectionHeading({ kicker, title, intro, tone = "blue" }: { kicker: string; title: string; intro?: string; tone?: "blue" | "orange" }) {
   return (
     <div className="text-center space-y-3 mb-12">
-      <h2 className={`text-sm font-bold tracking-widest uppercase font-mono ${tone === "orange" ? "text-orange-700 dark:text-orange-400" : "text-blue-700 dark:text-cyan-400"}`}>{kicker}</h2>
-      <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-950 dark:text-white">{title}</h3>
+      <p className={`text-sm font-bold tracking-widest uppercase font-mono ${tone === "orange" ? "text-orange-700 dark:text-orange-400" : "text-blue-700 dark:text-cyan-400"}`}>{kicker}</p>
+      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-950 dark:text-white">{title}</h2>
       {intro && <p className="max-w-2xl mx-auto text-base text-slate-600 dark:text-slate-300">{intro}</p>}
     </div>
   );
@@ -153,7 +153,7 @@ export default function HomePage() {
                 <div className="p-3 bg-blue-50 dark:bg-sky-950/40 text-blue-700 dark:text-cyan-400 rounded-xl w-fit">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h4 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100 mt-4">{title}</h4>
+                <h3 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100 mt-4">{title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">{desc}</p>
               </Link>
             ))}
@@ -173,7 +173,7 @@ export default function HomePage() {
                   <div className="p-3 bg-orange-50 dark:bg-orange-950/20 text-orange-700 dark:text-orange-400 rounded-xl w-fit">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h4 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100">{ind.name}</h4>
+                  <h3 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100">{ind.name}</h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{ind.line}</p>
                 </div>
               );
@@ -195,7 +195,7 @@ export default function HomePage() {
                   </div>
                   <span className="text-3xl font-display font-extrabold text-slate-300 dark:text-slate-700" aria-hidden="true">0{i + 1}</span>
                 </div>
-                <h4 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100">{title}</h4>
+                <h3 className="font-display font-semibold text-lg text-slate-900 dark:text-slate-100">{title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{desc}</p>
               </li>
             ))}
@@ -207,8 +207,8 @@ export default function HomePage() {
       <section className="py-16 sm:py-20 bg-slate-950 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center space-y-3 mb-12">
-            <h2 className="text-sm font-bold tracking-widest uppercase font-mono text-cyan-300">Technology stack</h2>
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold">Modern, proven technology</h3>
+            <p className="text-sm font-bold tracking-widest uppercase font-mono text-cyan-300">Technology stack</p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold">Modern, proven technology</h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {TECH.map((t) => (
@@ -228,7 +228,7 @@ export default function HomePage() {
       {/* CTA */}
       <section className="bg-gradient-to-r from-blue-700 to-cyan-600 text-white py-14 px-4">
         <div className="max-w-3xl mx-auto text-center space-y-5">
-          <h3 className="text-2xl sm:text-3xl font-display font-bold">Have a project in mind?</h3>
+          <h2 className="text-2xl sm:text-3xl font-display font-bold">Have a project in mind?</h2>
           <p className="text-blue-50 text-base">Tell us what you need and our team will get back to you.</p>
           <Link to="/contact" className="inline-flex items-center gap-2 bg-white text-slate-950 hover:bg-slate-100 font-bold text-sm uppercase tracking-wider px-8 py-4 rounded-xl transition-colors">
             <span>Contact Us</span>

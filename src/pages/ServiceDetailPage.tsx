@@ -69,7 +69,7 @@ export default function ServiceDetailPage() {
         {/* Features & Tech */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t border-slate-100 dark:border-slate-800">
           <div className="space-y-4">
-            <h3 className="text-xs font-bold text-slate-400 font-mono uppercase tracking-widest">What's Delivered</h3>
+            <h2 className="text-xs font-bold text-slate-400 font-mono uppercase tracking-widest">What's Delivered</h2>
             <ul className="space-y-3">
               {service.features.map((feat, i) => (
                 <li key={i} className="flex items-start gap-3">
@@ -82,7 +82,7 @@ export default function ServiceDetailPage() {
             </ul>
           </div>
           <div className="space-y-4">
-            <h3 className="text-xs font-bold text-slate-400 font-mono uppercase tracking-widest">Technology Stack</h3>
+            <h2 className="text-xs font-bold text-slate-400 font-mono uppercase tracking-widest">Technology Stack</h2>
             <div className="flex flex-wrap gap-2">
               {service.techStack.map((tech, idx) => (
                 <span key={idx} className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold px-3 py-1.5 rounded-lg font-mono">
@@ -97,7 +97,7 @@ export default function ServiceDetailPage() {
       {/* CTA */}
       <div className="bg-slate-900 text-white rounded-3xl p-8 border border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
         <div>
-          <h3 className="font-display font-bold text-xl">Ready to get started with {service.name}?</h3>
+          <h2 className="font-display font-bold text-xl">Ready to get started with {service.name}?</h2>
           <p className="text-sm text-slate-300 mt-2 max-w-md">Share your project details and we will send you a technical plan and a quote.</p>
         </div>
         <Link to={`/contact?service=${encodeURIComponent(service.name)}`} className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl flex items-center gap-2 shrink-0 transition-transform hover:scale-103">
@@ -108,7 +108,7 @@ export default function ServiceDetailPage() {
 
       {/* Other Services */}
       <div className="space-y-6">
-        <h3 className="font-display font-bold text-xl text-slate-950 dark:text-white">Other Services</h3>
+        <h2 className="font-display font-bold text-xl text-slate-950 dark:text-white">Other Services</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {otherServices.map((s) => (
             <Link key={s.id} to={`/services/${s.id}`} className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-100 dark:border-slate-800 hover:border-blue-400 transition-all group">

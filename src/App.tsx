@@ -36,8 +36,9 @@ function PageFallback() {
 function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-slate-950 text-slate-900 dark:text-white">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <Header />
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow outline-none">
         {children}
       </main>
       <Footer />

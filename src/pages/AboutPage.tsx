@@ -59,7 +59,7 @@ export default function AboutPage() {
               {val.icon === "Award" && <Award className="w-6 h-6" />}
               {val.icon === "Cpu" && <Cpu className="w-6 h-6" />}
             </div>
-            <h4 className="font-display font-bold text-lg text-slate-950 dark:text-white">{val.title}</h4>
+            <h3 className="font-display font-bold text-lg text-slate-950 dark:text-white">{val.title}</h3>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-sans">{val.desc}</p>
           </div>
         ))}
@@ -102,7 +102,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <div className="text-center space-y-4 py-8">
-        <h3 className="text-2xl font-display font-bold text-slate-950 dark:text-white">Ready to partner with MultiSarv?</h3>
+        <h2 className="text-2xl font-display font-bold text-slate-950 dark:text-white">Ready to partner with MultiSarv?</h2>
         <div className="flex flex-wrap justify-center gap-4">
           <Link to="/contact" className="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl inline-flex items-center gap-2 transition-transform hover:scale-103">
             <span>Contact Our Team</span>

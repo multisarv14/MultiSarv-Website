@@ -106,6 +106,44 @@ body {
   animation: pulse-slow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+/* Accessibility: skip link, visible keyboard focus, reduced motion, 44px tap targets */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--color-cyan-400);
+  color: #020617;
+  font-weight: 700;
+}
+.skip-link:focus { top: 0.5rem; }
+
+:focus-visible {
+  outline: 3px solid var(--color-blue-600);
+  outline-offset: 2px;
+}
+header :focus-visible, footer :focus-visible, .bg-slate-950 :focus-visible, .bg-slate-900 :focus-visible {
+  outline-color: var(--color-cyan-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (pointer: coarse) {
+  header a, header button, footer a, footer button, main button, main select,
+  main input:not([type="checkbox"]):not([type="radio"]), main textarea {
+    min-height: 44px;
+  }
+}
+
 /* Contrast: the mid-grey utilities are too faint on the white page background in the
    light scheme, so darken them there. Dark-background sections use slate-300 and up. */
 @media not (prefers-color-scheme: dark) {

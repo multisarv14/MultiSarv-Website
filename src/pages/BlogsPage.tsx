@@ -19,9 +19,9 @@ function BlogCard({ blog }: { blog: Blog }) {
             <Calendar className="w-3 h-3" />{blog.date}
           </span>
         </div>
-        <h3 className="text-lg sm:text-xl font-display font-bold text-slate-950 dark:text-white leading-snug">
+        <h2 className="text-lg sm:text-xl font-display font-bold text-slate-950 dark:text-white leading-snug">
           <Link to={`/blogs/${blog.id}`} className="hover:text-blue-700 dark:hover:text-cyan-400">{blog.title}</Link>
-        </h3>
+        </h2>
         <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans line-clamp-3">
           {makeExcerpt(blog.snippet, blog.content)}
         </p>
@@ -82,7 +82,7 @@ export default function BlogsPage() {
       {filtered.length === 0 ? (
         <div className="text-center py-20 space-y-4">
           <BookOpen className="w-16 h-16 text-slate-300 dark:text-slate-700 mx-auto" />
-          <h3 className="font-display font-bold text-xl text-slate-950 dark:text-white">No articles yet</h3>
+          <h2 className="font-display font-bold text-xl text-slate-950 dark:text-white">No articles yet</h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">New articles are coming soon. Check back later!</p>
         </div>
       ) : (
