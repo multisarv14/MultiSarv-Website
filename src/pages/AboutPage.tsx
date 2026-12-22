@@ -5,7 +5,7 @@ import { useSEO } from "../hooks/useSEO";
 import { PAGE_META } from "../seo";
 import { useAboutContent, TeamMember } from "../hooks/useAboutContent";
 
-function MemberCard({ m }: { m: TeamMember }) {
+const MemberCard: React.FC<{ m: TeamMember }> = ({ m }) => {
   return (
     <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
       {m.photoUrl ? (
@@ -27,7 +27,7 @@ function MemberCard({ m }: { m: TeamMember }) {
       {m.role && <div className="text-sm text-blue-700 dark:text-cyan-400 mt-0.5">{m.role}</div>}
     </div>
   );
-}
+};
 
 export default function AboutPage() {
   useSEO(PAGE_META["/about"]);
