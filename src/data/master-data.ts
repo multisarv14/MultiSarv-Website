@@ -16,339 +16,63 @@ export const ALL_PRODUCTS: ProductDetails[] = [
   {
     id: "realtysarv",
     name: "RealtySarv",
-    tagline: "Modern Real Estate CRM & Broker Network ERP",
-    description: "Streamline real estate sales pipelines, broker schedules, property catalogs, and client interactions in a single, high-performance platform.",
-    icon: "Building",
     logoUrl: logoRealtySarv,
-    badge: "Hot • CRM",
-    features: [
-      "Custom project catalog mapping layouts",
-      "Interactive broker aggregation coordinate lists",
-      "Dynamic lead scoring for high-net-worth calls",
-      "In-app PDF unit layout dispatch"
-    ],
-    benefits: [
-      "Boosts lead conversions by 45%",
-      "Automates property collateral generation",
-      "Maximizes brokerage network visibility"
-    ],
-    pricing: {
-      starter: "₹0 / Free Starter",
-      standard: "₹4,999 / mo",
-      enterprise: "₹14,999 / mo",
-      support: "Live Account Exec + WhatsApp Dispatch"
-    }
   },
   {
     id: "societysarv",
     name: "SocietySarv",
-    tagline: "Housing Society Management — Billing, Security & Resident App",
-    description: "An all-in-one platform for member registration, maintenance billing, gatekeeper logs, financial ledger audits, notices, and unified resident communications. Official Android App going live on Google Play Store soon!",
-    icon: "Shield",
     logoUrl: logoSocietySarv,
-    badge: "ERP • Mobile App",
-    features: [
-      "Member registration with role-based access (Chairman, Secretary, Resident)",
-      "Flat billing configuration — set rates per 1BHK, 2BHK, 3BHK etc.",
-      "Maintenance collection with UPI/Cash/QR & instant e-receipt generation",
-      "Income & expense ledger — hall rent, parking, plumbing, security costs",
-      "Post rules & circular notices — General, Emergency, AGM, Event"
-    ],
-    benefits: [
-      "Ensures 99% timely maintenance collections",
-      "Maintains clean ledger compliance for auditing",
-      "Reduces visitor gate latency down to sub-15s"
-    ],
-    pricing: {
-      starter: "₹0 / Free Starter",
-      standard: "₹3,499 / mo",
-      enterprise: "₹8,999 / mo",
-      support: "24/7 Hotline + Gate Terminal Integrations"
-    }
   },
   {
     id: "hrsarv",
     name: "HRSarv",
-    tagline: "Instant Biometric Attendance, Payroll & HR Suite",
-    description: "Simplify employee scheduling, facial & geo-fenced attendance logs, leaves management, performance bonuses, and automated payroll processing.",
-    icon: "Users",
     logoUrl: logoHRSarv,
-    badge: "Staffing",
-    features: [
-      "Biometric & smart GPS geo-fenced check-in",
-      "AI performance metrics assessment matrices",
-      "Automated tax ledger files compilation",
-      "Direct salary direct bank checkout formats"
-    ],
-    benefits: [
-      "Zeroes manual attendance leaks entirely",
-      "Cuts HR ledger prep time from days to minutes",
-      "Empowers staff with transparent self-service options"
-    ],
-    pricing: {
-      starter: "₹0 / Free Starter",
-      standard: "₹2,999 / mo",
-      enterprise: "₹7,999 / mo",
-      support: "HR Manager training + custom ERP sync"
-    }
   },
   {
     id: "finsarv",
     name: "FinSarv",
-    tagline: "Slick Double-Entry Ledgers & GST Invoicing System",
-    description: "Generate professional invoices, track balance sheets, manage cash flows, and automate GST compliance filing with comprehensive auditing trails.",
-    icon: "TrendingUp",
     logoUrl: logoFinSarv,
-    badge: "Finance",
-    features: [
-      "Double-entry ledger with instant cloud balances",
-      "Dynamic GST and local state tax calculation engine",
-      "Custom template creator with firm digital signatures",
-      "Interactive balance sheets with dynamic spreadsheets"
-    ],
-    benefits: [
-      "Guarantees 100% tax and audit compliance",
-      "Speeds up billing checkout and receivables collection",
-      "Delivers intuitive and granular cash flow insights"
-    ],
-    pricing: {
-      starter: "₹0 / Free Starter",
-      standard: "₹5,999 / mo",
-      enterprise: "₹19,999 / mo",
-      support: "Chartered Accountant overview tools API"
-    }
   },
   {
     id: "edusarv",
     name: "EduSarv",
-    tagline: "School ERP, Fee Counters & Live School Bus Tracker",
-    description: "Manage student admissions, fee collections, online exams, report cards, class timetables, and live GPS school bus tracking for parents.",
-    icon: "Award",
     logoUrl: logoEduSarv,
-    badge: "EduTech",
-    features: [
-      "Unified student records repository",
-      "Online exam builder with automatic scoring logs",
-      "Real-time school bus location sync for parents",
-      "Staff schedule optimization planners"
-    ],
-    benefits: [
-      "Keeps parents informed with instant tracking",
-      "Simplifies multi-teacher class scheduling",
-      "Protects academic data with top-tier encryption standards"
-    ],
-    pricing: {
-      starter: "₹0 / Free Starter",
-      standard: "₹3,999 / mo",
-      enterprise: "₹11,999 / mo",
-      support: "Parent onboarding modules + GPS setups"
-    }
   },
   {
     id: "healthsarv",
     name: "HealthSarv",
-    tagline: "Smart OPD Queue, Clinic EHR & Medical Invoice Tracker",
-    description: "Optimize clinical OPD workflows, digital patient charts, prescription history, bed allotment, pharmacy invoicing, and secure health data management.",
-    icon: "HeartPulse",
     logoUrl: logoHealthSarv,
-    badge: "Medical",
-    features: [
-      "Encrypted secure clinic records system",
-      "Live clinic OPD queue tracking screens",
-      "Pharmacy prescriptions automatic pricing integration",
-      "Bed availability dynamic maps tracker"
-    ],
-    benefits: [
-      "Cuts patient waiting room times under 15 minutes",
-      "Eliminates physical prescription tracking paper",
-      "Empowers doctors with secure instant patient histories"
-    ],
-    pricing: {
-      starter: "₹0 / Free Starter",
-      standard: "₹6,999 / mo",
-      enterprise: "₹24,999 / mo",
-      support: "On-site serverless transition setup + support"
-    }
   },
   {
     id: "realtyconnect",
     name: "RealtyConnect",
-    tagline: "Broker Matchmaking MLS Network & Property Board",
-    description: "An exclusive digital marketplace connecting real estate agents, brokers, and developers to share inventory and match active buyer queries instantly.",
-    icon: "Briefcase",
     logoUrl: logoRealtyConnect,
-    badge: "Exclusive",
-    features: [
-      "Instant matches with real-estate buyer profiles",
-      "Transparent commission escrow logs",
-      "Verified broker identity database validation",
-      "Encrypted secure chat dispatch"
-    ],
-    benefits: [
-      "Accelerates property closing cycles significantly",
-      "Protects commission agreements securely",
-      "Establishes a highly vetted broker network"
-    ],
-    pricing: {
-      starter: "₹0 / Free Starter",
-      standard: "₹2,499 / mo",
-      enterprise: "₹6,999 / mo",
-      support: "Verified broker network check"
-    }
   },
   {
     id: "onlinesarv",
     name: "OnlineSarv.com",
-    tagline: "Hyper-Local Business Marketplace & Lead Dispatcher",
-    description: "Unlock direct business leads, match with vetted local service providers, browse hyper-local enterprise catalogs, and complete transactions with seamless customer coverage. Official Android App going live on Google Play Store soon!",
-    icon: "Globe",
     logoUrl: logoOnlineSarv,
-    badge: "New • Mobile App",
-    features: [
-      "Hyper-local service provider directories",
-      "Vetted merchant credential indexes",
-      "In-app quote bidding and priority callback routes",
-      "Secure customer ratings & resolution panels"
-    ],
-    benefits: [
-      "Expands localized lead generation channels by 3x",
-      "Supplies immediate access to vetted domain experts",
-      "Builds an open, trust-oriented digital commerce map"
-    ],
-    pricing: {
-      starter: "₹0 / Free Starter",
-      standard: "₹1,999 / mo",
-      enterprise: "₹5,499 / mo",
-      support: "Merchant priority directory indexing + callback lines"
-    }
   },
   {
     id: "domainlink",
     name: "DomainLink.in",
-    tagline: "Reliable NVMe SSD Hosting & Custom Domain Services",
-    description: "Secure your desired Indian domain name, provision enterprise SSD servers, configure responsive business email servers, and deploy sites with automated SSL certificates.",
-    icon: "Database",
     logoUrl: logoDomainLink,
-    badge: "New • Hosting",
-    features: [
-      "Instant .in and global domain registrations",
-      "Automated free Let's Encrypt SSL activations",
-      "Ultra-high performance NVMe SSD cloud servers",
-      "Vibrant IMAP/POP3 business mailbox setups"
-    ],
-    benefits: [
-      "Ensures lightning-fast page loading and asset deliveries",
-      "Keeps connections secure with automated certificate refreshes",
-      "Streamlines digital presence establishment in minutes"
-    ],
-    pricing: {
-      starter: "₹0 / Free Starter",
-      standard: "₹1,499 / yr",
-      enterprise: "₹4,999 / yr",
-      support: "24/7 dedicated server support and expert dns assistance"
-    }
   },
   {
     id: "garageguru",
     name: "Garage Guru",
-    tagline: "Automotive Garage Management & Slot Booking Platform",
-    description: "An immersive vehicle service and garage management software. Perfect for booking mechanical service slots, tracking repair states, generating digital invoices, and managing spare parts inventories. Official Android App going live on Google Play Store soon!",
-    icon: "Wrench",
-    badge: "New • Mobile App",
-    features: [
-      "Instant vehicle pick-up/drop-off tracker",
-      "Real-time service bay status console",
-      "Automated spare parts inventory warning triggers",
-      "Direct mechanic dispatch and labor log tracking"
-    ],
-    benefits: [
-      "Reduces vehicle delivery delays by 35%",
-      "Saves thousands in lost spare parts stock leakage",
-      "Delivers frictionless direct SMS/WhatsApp notifications to car owners"
-    ],
-    pricing: {
-      starter: "₹0 / Free Trial",
-      standard: "₹1,499 / mo",
-      enterprise: "₹4,999 / mo",
-      support: "Onboarding kit + barcode printer integrations"
-    }
   },
   {
     id: "cookiq",
     name: "CookIQ",
-    tagline: "Intelligent Kitchen Recipe Book & Ingredient Tracker",
-    description: "A gorgeous, smart kitchen companion mobile app designed to catalog custom recipes, generate AI-driven grocery shopping lists, and track pantry ingredient levels. Official Android App going live on Google Play Store soon!",
-    icon: "Utensils",
-    badge: "New • Mobile App",
-    features: [
-      "AI-powered recipe translation and scale adapter",
-      "Dynamic pantry ingredient depletion warnings",
-      "Smart automated meal plans synced with calendar",
-      "Multi-device household shared grocery cart"
-    ],
-    benefits: [
-      "Reduces home food waste by over 40%",
-      "Saves hours of meal brainstorming every week",
-      "Provides instant step-by-step guidance hands-free"
-    ],
-    pricing: {
-      starter: "₹0 / Free Tier",
-      standard: "₹199 / mo",
-      enterprise: "₹599 / mo",
-      support: "Standard updates + cloud backup storage"
-    }
   },
   {
     id: "tubeiq",
     name: "TubeIQ",
-    tagline: "Video Creators Metadata & Thumbnail Performance Suite",
-    description: "A powerful analytics and helper app designed for video creators to optimize metadata titles, generate high-performing video concepts, and track video performance. Official Android App going live on Google Play Store soon!",
-    icon: "Tv",
-    badge: "New • Mobile App",
-    features: [
-      "Title and description semantic relevance checker",
-      "High-impact video concept generator",
-      "Competitor metadata scraping logs",
-      "Interactive CTR forecasting dashboard"
-    ],
-    benefits: [
-      "Increases click-through-rates by up to 18%",
-      "Streamlines pre-production video research",
-      "Reduces metadata publishing errors to zero"
-    ],
-    pricing: {
-      starter: "₹0 / Free Tier",
-      standard: "₹499 / mo",
-      enterprise: "₹1,299 / mo",
-      support: "API credentials support + group training"
-    }
   },
   {
     id: "noai",
     name: "NOAI",
-    tagline: "Next-Gen Human Work Marketplace — Connect, Work, Earn",
-    description: "NOAI connects people who need work done with verified individuals, freelancers, professionals, businesses, and agencies. From local errands and deliveries to professional services and enterprise workforce management — all in one trusted platform.",
-    icon: "Users",
-    badge: "New • Marketplace",
-    features: [
-      "Human Work Marketplace: local tasks, errands & deliveries",
-      "Freelancer & professional services marketplace",
-      "Smart task matching with verified worker profiles",
-      "Live task tracking & in-app chat communication",
-      "Secure wallet, payments & identity verification system",
-      "Multi-role platform: Customer, Worker, Business & Admin"
-    ],
-    benefits: [
-      "Technology that creates jobs, not replaces people",
-      "Connects customers to vetted workers instantly",
-      "Covers everything from local errands to enterprise workforce"
-    ],
-    pricing: {
-      starter: "₹0 / Free Tier",
-      standard: "₹999 / mo",
-      enterprise: "₹4,999 / mo",
-      support: "Dedicated worker onboarding + verification support"
-    }
   }
 ];
 

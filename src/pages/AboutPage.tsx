@@ -14,7 +14,7 @@ export default function AboutPage() {
       <div className="text-center space-y-4">
         <span className="text-blue-600 dark:text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">MultiSarv Corporate Identity</span>
         <h1 className="text-3xl sm:text-4xl font-display font-bold text-slate-950 dark:text-white">Our Mission, Vision, and Strategy</h1>
-        <p className="max-w-lg mx-auto text-base text-slate-600 dark:text-slate-300 font-sans">Learn what MultiSarv stands for and who is behind it.</p>
+        <p className="max-w-lg mx-auto text-base text-slate-600 dark:text-slate-300 font-sans">Learn what MultiSarv stands for.</p>
       </div>
 
       {/* Company Story */}
@@ -23,7 +23,7 @@ export default function AboutPage() {
           <span className="text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">Our Story</span>
           <h2 className="text-2xl sm:text-3xl font-display font-bold mt-2 mb-4">Built in India. Engineered for Scale.</h2>
           <p className="text-slate-300 text-sm leading-relaxed">
-            MultiSarv Technologies was founded to bring dependable, professional software to Indian businesses of every size. Global software rarely fits India's local regulatory, language and operational needs, and we build technology that does.
+            MultiSarv was founded to bring dependable, professional software to Indian businesses of every size. Global software rarely fits India's local regulatory, language and operational needs, and we build technology that does.
           </p>
           <p className="text-slate-300 text-sm leading-relaxed mt-4">
             We are based in Pune and build web, mobile, cloud and AI solutions for organisations across industries, on Google Cloud and Firebase.
@@ -63,23 +63,6 @@ export default function AboutPage() {
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-sans">{val.desc}</p>
           </div>
         ))}
-      </div>
-
-      {/* Leadership */}
-      <div className="space-y-6 pt-4 border-t border-slate-200 dark:border-slate-800">
-        <div className="text-center md:text-left space-y-1">
-          <span className="text-xs font-mono tracking-widest uppercase font-bold text-slate-600 dark:text-slate-400">Leadership</span>
-          <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-950 dark:text-white">Meet the founder</h3>
-        </div>
-        <div id="leadership-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800">
-            <div className="w-14 h-14 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center font-bold text-slate-700 dark:text-slate-300 font-mono text-xl mb-4" aria-hidden="true">
-              M
-            </div>
-            <div className="font-bold text-base text-slate-950 dark:text-white font-display">Mr. Mukesh</div>
-            <div className="text-sm text-blue-700 dark:text-cyan-400 mt-0.5">Founder</div>
-          </div>
-        </div>
       </div>
 
       {/* Tech Stack */}

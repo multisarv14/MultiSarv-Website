@@ -1,0 +1,53 @@
+{
+  "hosting": {
+    "public": "dist",
+    "predeploy": [
+      "npm install --no-audit --no-fund",
+      "npm run build"
+    ],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      { "source": "/sarvai", "destination": "/contact", "type": 301 },
+      { "source": "/sandbox", "destination": "/contact", "type": 301 },
+      { "source": "/products", "destination": "/", "type": 301 },
+      { "source": "/products/**", "destination": "/", "type": 301 },
+      { "source": "/work", "destination": "/", "type": 301 },
+      { "source": "/industries", "destination": "/", "type": 301 },
+      { "source": "/industries/**", "destination": "/", "type": 301 },
+      { "source": "/pricing", "destination": "/", "type": 301 },
+      { "source": "/case-studies", "destination": "/", "type": 301 }
+    ],
+    "rewrites": [
+      { "source": "/blogs/**", "destination": "/blogs.html" }
+    ],
+    "headers": [
+      {
+        "source": "/assets/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+        ]
+      }
+    ]
+  }
+}

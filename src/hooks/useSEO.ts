@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { SITE_NAME, SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION, formatTitle } from "../seo";
+import { SITE_NAME, SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION, formatTitle, robotsContent } from "../seo";
 
 interface SEOProps {
   title: string;
@@ -38,7 +38,7 @@ export function useSEO({ title, description, noindex }: SEOProps) {
 
     document.title = fullTitle;
     setMeta("name", "description", desc);
-    setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
+    setMeta("name", "robots", robotsContent(noindex));
     setMeta("property", "og:title", fullTitle);
     setMeta("property", "og:description", desc);
     setMeta("property", "og:url", url);

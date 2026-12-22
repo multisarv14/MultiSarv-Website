@@ -130,9 +130,8 @@ export default function HomePage() {
 
       {/* STATS STRIP */}
       <section aria-label="At a glance" className="bg-slate-900 border-y border-slate-800 text-white">
-        <div className="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-0 sm:divide-x divide-slate-700 text-center">
+        <div className="max-w-5xl mx-auto px-4 py-8 text-center">
           {[
-            { val: "15+", label: "solutions in development" },
             { val: "8", label: "industries" },
           ].map((s) => (
             <div key={s.label} className="px-4">

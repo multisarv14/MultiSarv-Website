@@ -1,8 +1,12 @@
 // Shared SEO constants. Also imported by scripts/prerender.mjs at build time,
 // so keep this file free of browser-only code.
 export const SITE_NAME = "MultiSarv";
-export const COMPANY_NAME = "MultiSarv Technologies Pvt. Ltd.";
 export const SITE_URL = "https://multisarv.com";
+// Search indexing is OFF until the owner approves launch in writing. To switch it
+// on, set this to true and remove the X-Robots-Tag header in firebase.json.
+export const ALLOW_SEARCH_ENGINES: boolean = false;
+export const robotsContent = (noindex?: boolean) =>
+  ALLOW_SEARCH_ENGINES && !noindex ? "index, follow" : "noindex, nofollow";
 export const TAGLINE = "Innovate. Integrate. Inspire.";
 export const DEFAULT_TITLE = `${SITE_NAME} | ${TAGLINE}`;
 export const DEFAULT_DESCRIPTION =
@@ -37,8 +41,8 @@ export const PAGE_META: Record<string, PageMeta> = {
     description: "MultiSarv offers custom software development, mobile apps, CRM development, AI integration, business automation, SaaS development, digital transformation and cloud solutions.",
   },
   "/about": {
-    title: "About MultiSarv — Mission, Vision & Founder",
-    description: "Learn about MultiSarv's mission to bring reliable, affordable software to businesses in India, and meet our founder.",
+    title: "About MultiSarv — Mission & Vision",
+    description: "Learn about MultiSarv's mission to bring reliable, affordable software to businesses in India.",
   },
   "/careers": {
     title: "Careers — Internships at MultiSarv",

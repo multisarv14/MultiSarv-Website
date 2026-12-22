@@ -128,7 +128,7 @@ export default function Footer() {
 
           <div className="pt-8 border-t border-slate-800 text-xs text-slate-300 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div>
-              <span>© {new Date().getFullYear()} MultiSarv Technologies Pvt. Ltd. All rights reserved.</span>
+              <span>© {new Date().getFullYear()} MultiSarv. All rights reserved.</span>
             </div>
             <div className="flex gap-4">
               <button

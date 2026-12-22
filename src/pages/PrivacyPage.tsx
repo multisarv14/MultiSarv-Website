@@ -67,7 +67,6 @@ export default function PrivacyPage() {
             <div>
               <span className="text-blue-600 dark:text-cyan-400 font-mono font-bold text-xs uppercase tracking-widest">Product Privacy Policy</span>
               <h3 className="font-display font-bold text-lg text-slate-950 dark:text-white">{selectedProduct.name}</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{selectedProduct.tagline}</p>
             </div>
           </div>
 

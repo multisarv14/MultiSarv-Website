@@ -22,6 +22,24 @@ Firestore rules (`firestore.rules`) are **not** deployed by the workflow. The da
 firebase deploy --only firestore:rules --project gen-lang-client-0137412133
 ```
 
+## Staging
+
+`firebase.staging.json` is the hosting config for a preview channel: the hosting section of `firebase.json` with an `X-Robots-Tag: noindex, nofollow` header that stays on after launch. It has no password protection, and the preview uses the live Firestore database. Keep the two files in step.
+
+```bash
+firebase hosting:channel:deploy staging --config firebase.staging.json --project multisarv-website
+```
+
+## Launch
+
+Search indexing is off. After the owner approves launch in writing, set `ALLOW_SEARCH_ENGINES` to `true` in `src/seo.ts`, remove the `X-Robots-Tag` header from `firebase.json` (keep it in `firebase.staging.json`), and change the robots meta in `index.html`. `robots.txt` stays open so crawlers can read the `noindex`.
+
+Domain plan:
+
+1. `multisarv.com` is the main address; in Firebase Hosting's custom domain settings, redirect `www.multisarv.com` to it.
+2. Confirm HTTPS works on both, then check the `Strict-Transport-Security` header.
+3. HSTS: start with `max-age=31536000`, without `includeSubDomains` until every subdomain (including `core`) serves HTTPS.
+
 ## Where things live
 
 - `src/data/services.ts` — services shown on the site

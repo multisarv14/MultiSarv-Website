@@ -33,7 +33,7 @@ await writeFile(tmpFile, result.outputFiles[0].text);
 const data = await import(pathToFileURL(tmpFile).href);
 await rm(tmpFile);
 
-const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, serviceMeta, privacyMeta, ALL_PRODUCTS, SERVICES } = data;
+const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, robotsContent, serviceMeta, privacyMeta, ALL_PRODUCTS, SERVICES } = data;
 
 const routes = [
   ...Object.entries(PAGE_META).map(([route, meta]) => ({ route, meta })),
@@ -57,7 +57,7 @@ function render({ title, description, noindex }, url) {
   let html = template;
   html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${t}</title>`);
   html = replaceOnce(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${d}" />`);
-  html = replaceOnce(html, /<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${noindex ? "noindex, nofollow" : "index, follow"}" />`);
+  html = replaceOnce(html, /<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${robotsContent(noindex)}" />`);
   html = replaceOnce(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${t}" />`);
   html = replaceOnce(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${d}" />`);
   html = replaceOnce(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${t}" />`);
