@@ -152,6 +152,17 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Published site settings (indexingEnabled, menus) and per-page SEO fields:
+    // public read, admin write.
+    match /siteSettings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /pageSeo/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
     // Audit Logs
     match /auditLogs/{logId} {
       allow read: if isAdmin();

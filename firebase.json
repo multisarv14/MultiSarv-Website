@@ -24,6 +24,8 @@
       { "source": "/case-studies", "destination": "/", "type": 301 }
     ],
     "rewrites": [
+      { "source": "/robots.txt", "function": { "functionId": "seo", "region": "us-central1" } },
+      { "source": "/sitemap.xml", "function": { "functionId": "seo", "region": "us-central1" } },
       { "source": "/blogs/**", "destination": "/blogs.html" }
     ],
     "headers": [
@@ -44,11 +46,15 @@
         "headers": [
           { "key": "X-Content-Type-Options", "value": "nosniff" },
           { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-          { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+          { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
         ]
       }
     ]
   },
+  "functions": [
+    { "source": "functions", "codebase": "seo", "ignore": ["node_modules", ".git"] }
+  ],
   "firestore": [
     {
       "database": "ai-studio-1ea9ea92-0159-4611-b3c6-b1bf4de0d59e",

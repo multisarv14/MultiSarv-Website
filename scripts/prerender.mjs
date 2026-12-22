@@ -17,6 +17,7 @@ const result = await build({
       export * from "./src/seo";
       export { ALL_PRODUCTS } from "./src/data/master-data";
       export { SERVICES } from "./src/data/services";
+      export { fetchRemoteSeo, fetchPublishedBlogs, pageSeoKey } from "./src/lib/seoRemote";
     `,
     resolveDir: root,
     loader: "ts",
@@ -33,13 +34,26 @@ await writeFile(tmpFile, result.outputFiles[0].text);
 const data = await import(pathToFileURL(tmpFile).href);
 await rm(tmpFile);
 
-const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, serviceMeta, privacyMeta, ALL_PRODUCTS, SERVICES } = data;
+const { SITE_URL, PAGE_META, NOT_FOUND_META, formatTitle, serviceMeta, privacyMeta, ALL_PRODUCTS, SERVICES,
+  fetchRemoteSeo, fetchPublishedBlogs, pageSeoKey } = data;
+
+// Published SEO data (siteSettings/main.indexingEnabled, pageSeo/*, blogs/*).
+// Any failure means indexing OFF and built-in titles. FIRESTORE_REST_ROOT is only for tests.
+const restRoot = process.env.FIRESTORE_REST_ROOT || undefined;
+const remote = await fetchRemoteSeo(restRoot);
+const blogs = await fetchPublishedBlogs(restRoot);
+const indexing = remote.indexingEnabled === true;
 
 const routes = [
   ...Object.entries(PAGE_META).map(([route, meta]) => ({ route, meta })),
   ...SERVICES.map((s) => ({ route: `/services/${s.id}`, meta: serviceMeta(s) })),
   ...ALL_PRODUCTS.map((p) => ({ route: `/privacy/${p.id}`, meta: privacyMeta(p) })),
-];
+  ...blogs.map((b) => ({ route: `/blogs/${b.id}`, meta: { title: b.title, description: b.description || PAGE_META["/blogs"].description } })),
+].map(({ route, meta }) => {
+  // CMS (pageSeo/{key}) overrides the built-in title, description and noindex.
+  const o = remote.pages[pageSeoKey(route)] || {};
+  return { route, meta: { ...meta, title: o.title || meta.title, description: o.description || meta.description, noindex: meta.noindex || o.noindex === true } };
+});
 
 const template = await readFile(path.join(dist, "index.html"), "utf8");
 
@@ -51,7 +65,8 @@ function replaceOnce(html, pattern, replacement) {
   return html.replace(pattern, replacement);
 }
 
-function render({ title, description, noindex }, url) {
+function render({ title, description, noindex: pageNoindex }, url) {
+  const noindex = pageNoindex || !indexing;
   const t = escape(formatTitle(title));
   const d = escape(description);
   let html = template;
@@ -81,15 +96,22 @@ for (const { route, meta } of routes) {
 
 await writeFile(path.join(dist, "404.html"), render(NOT_FOUND_META, null));
 
-const today = new Date().toISOString().slice(0, 10);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes
-  .filter(({ meta }) => !meta.noindex)
-  .map(({ route }) => `  <url><loc>${SITE_URL}${route === "/" ? "/" : route}</loc><lastmod>${today}</lastmod></url>`)
-  .join("\n")}
-</urlset>
-`;
-await writeFile(path.join(dist, "sitemap.xml"), sitemap);
+// robots.txt and sitemap.xml are NOT static files: Firebase Hosting rewrites them to the
+// `seo` Cloud Function (functions/index.js), which reads siteSettings/main on every
+// request. This list is the function's set of built-in indexable routes.
+await writeFile(
+  path.join(root, "functions", "routes.json"),
+  JSON.stringify(routes.filter(({ meta, route }) => !meta.noindex && !route.startsWith("/blogs/")).map(({ route }) => route), null, 2) + "\n",
+);
 
-console.log(`prerender: wrote ${routes.length} pages, 404.html and sitemap.xml`);
+// X-Robots-Tag response header for every file: present while indexing is OFF, removed
+// while ON. firebase.json is committed in the OFF state (fail-safe).
+const fbPath = path.join(root, "firebase.json");
+const robotsHeader = /,\s*\{ "key": "X-Robots-Tag", "value": "[^"]*" \}/;
+const frameHeader = /(\{ "key": "X-Frame-Options", "value": "[^"]*" \})/;
+let fbText = (await readFile(fbPath, "utf8")).replace(robotsHeader, "");
+if (!indexing) fbText = fbText.replace(frameHeader, '$1,\n          { "key": "X-Robots-Tag", "value": "noindex, nofollow" }');
+JSON.parse(fbText); // never write an invalid firebase.json
+await writeFile(fbPath, fbText);
+
+console.log(`prerender: wrote ${routes.length} pages (${blogs.length} blog posts) and 404.html; indexing ${indexing ? "ON (X-Robots-Tag removed)" : "OFF (noindex meta + X-Robots-Tag)"}`);

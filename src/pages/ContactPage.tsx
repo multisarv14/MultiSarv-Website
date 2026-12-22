@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Send, Mail, MapPin, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
 import { useSEO } from "../hooks/useSEO";
+import { trackEvent } from "../lib/analytics";
 import { PAGE_META, ADDRESS_LINES } from "../seo";
 
 export default function ContactPage() {
@@ -39,6 +40,7 @@ export default function ContactPage() {
         message: form.message.trim(),
         createdAt: new Date().toISOString()
       });
+      trackEvent("contact_submit", { form: "contact" });
       setForm({ name: "", email: "", message: "" });
       setStatus({ loading: false, success: true, error: null });
     } catch (err) {

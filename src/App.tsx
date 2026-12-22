@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Header from "./components/Layout/Header";
 import Footer from "./components/Layout/Footer";
+import ConsentBanner from "./components/ConsentBanner";
 import HomePage from "./pages/HomePage";
 
 // Route-level code splitting: only the home page ships in the main bundle.
@@ -49,6 +50,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <ConsentBanner />
       <Layout>
         <Suspense fallback={<PageFallback />}>
           <Routes>
