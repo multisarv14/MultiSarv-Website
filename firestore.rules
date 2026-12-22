@@ -92,19 +92,6 @@ service cloud.firestore {
              (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 50));
     }
 
-    // Audit Log schema validation
-    function isValidAuditLog(data) {
-      return data.keys().hasAll(['logId', 'userId', 'userName', 'userRole', 'action', 'module', 'documentId', 'timestamp']) &&
-             data.logId is string && data.logId.size() <= 128 &&
-             data.userId is string && data.userId.size() <= 128 &&
-             data.userName is string && data.userName.size() <= 100 &&
-             data.userRole is string && data.userRole.size() <= 50 &&
-             data.action is string && data.action.size() <= 50 &&
-             data.module is string && data.module.size() <= 50 &&
-             data.documentId is string && data.documentId.size() <= 128 &&
-             data.timestamp is string && data.timestamp.size() <= 50;
-    }
-
     // 4. Collection Matches & Allowances
 
     // Users
@@ -155,8 +142,8 @@ service cloud.firestore {
     // Audit Logs
     match /auditLogs/{logId} {
       allow read: if isAdmin();
-      allow create: if isAdmin() && isValidId(logId) && isValidAuditLog(incoming());
-      allow update, delete: if false; // Audit logs must be immutable
+      // Written only by Cloud Functions (functions/index.js); immutable for every client.
+      allow create, update, delete: if false;
     }
   }
 }

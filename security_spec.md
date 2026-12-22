@@ -5,7 +5,7 @@
 2. **Leads Invariant**: Leads contain customer PII. Only administrators can create, read, update or delete leads.
 3. **Contact Forms Invariant**: Anyone can submit a contact form, but only admins can read or manage these entries.
 4. **Blog Posts Invariant**: Anyone can view (get/list) of blogs, but only administrators are legally allowed to create, update, or delete blog articles.
-5. **Security Audit Logs Invariant**: Admin actions generate audit log entries. Only admins can create or read them, and no one can update or delete them.
+5. **Security Audit Logs Invariant**: Admin actions generate audit log entries, written only by Cloud Functions. Only admins can read them, and no client can create, update or delete them. Entries expire after one year.
 
 ---
 

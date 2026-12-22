@@ -86,25 +86,11 @@ export function useAdmin() {
     try { await signOut(auth); } catch (error) { console.error("Sign out failed:", error); }
   };
 
-  const writeAuditLog = async (action: string, module: string, documentId: string) => {
-    if (!user) return;
-    const logId = `LOG-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    try {
-      await setDoc(doc(db, "auditLogs", logId), {
-        logId, userId: user.uid, userName: user.displayName || "Admin",
-        userRole: "Admin", action, module, documentId,
-        timestamp: new Date().toISOString().replace("T", " ").substring(0, 19),
-      });
-    } catch (error) {
-      console.error("Audit log write failed:", error);
-    }
-  };
-
-  const runAdminAction = async (label: string, action: () => Promise<void>, audit: [string, string, string]) => {
+  // Audit entries are written server-side (functions/index.js), not from here.
+  const runAdminAction = async (label: string, action: () => Promise<void>) => {
     if (!isAdmin) return;
     try {
       await action();
-      await writeAuditLog(...audit);
     } catch (error) {
       console.error(`${label} failed:`, error);
       alert(`${label} failed. Please try again.`);
@@ -113,16 +99,16 @@ export function useAdmin() {
 
   const deleteContactForm = async (id: string) => {
     if (!confirm("Remove this contact submission?")) return;
-    await runAdminAction("Delete inquiry", () => deleteDoc(doc(db, "contactForms", id)), ["DELETE", "ContactForm", `CONTACT_${id}`]);
+    await runAdminAction("Delete inquiry", () => deleteDoc(doc(db, "contactForms", id)));
   };
 
   const deleteLead = async (id: string) => {
     if (!confirm("Remove this lead?")) return;
-    await runAdminAction("Delete lead", () => deleteDoc(doc(db, "leads", id)), ["DELETE", "Leads", `LEAD_${id}`]);
+    await runAdminAction("Delete lead", () => deleteDoc(doc(db, "leads", id)));
   };
 
   const updateLeadStatus = (id: string, next: Lead["status"]) =>
-    runAdminAction("Update lead", () => updateDoc(doc(db, "leads", id), { status: next }), ["UPDATE", "Leads", `LEAD_${id}`]);
+    runAdminAction("Update lead", () => updateDoc(doc(db, "leads", id), { status: next }));
 
   return {
     user, authLoading, isAdmin, adminChecked, handleLogin, handleLogout,
