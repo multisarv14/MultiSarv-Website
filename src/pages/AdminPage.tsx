@@ -24,7 +24,7 @@ export default function AdminPage() {
 
   const {
     user, authLoading, isAdmin, adminChecked, handleLogin, handleLogout,
-    leads, contactForms, deleteContactForm, deleteLead, updateLeadStatus,
+    leads, contactForms, deleteContactForm, deleteLead, updateLeadStatus, seedApproachPage,
   } = useAdmin();
 
   const [tab, setTab] = useState<"contacts" | "leads">("contacts");
@@ -104,6 +104,8 @@ export default function AdminPage() {
           <p className="text-xs text-slate-500 mt-1">
             Signed in as {user.email} ·{" "}
             <button onClick={handleLogout} className="text-rose-500 hover:underline font-semibold cursor-pointer">Sign out</button>
+            {" · "}
+            <button onClick={seedApproachPage} className="text-blue-600 hover:underline font-semibold cursor-pointer">Seed "Our approach" page</button>
           </p>
         </div>
         <div className="grid grid-cols-2 gap-3 text-center">

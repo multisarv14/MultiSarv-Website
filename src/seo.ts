@@ -40,6 +40,10 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: "About MultiSarv — Mission, Vision & Founder",
     description: "Learn about MultiSarv's mission to bring reliable, affordable software to businesses in India, and meet our founder.",
   },
+  "/approach": {
+    title: "Our Approach — MultiSarv",
+    description: "How MultiSarv builds software: one login, India-first languages, secure by design and simple to use.",
+  },
   "/careers": {
     title: "Careers — Internships at MultiSarv",
     description: "Internship openings are available at MultiSarv. Apply by email to hr@multisarv.com.",

@@ -3,6 +3,7 @@ import { getAuth, GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signO
 import { collection, deleteDoc, doc, getDoc, getDocs, limit, onSnapshot, query, setDoc, updateDoc } from "firebase/firestore";
 import { app, db } from "../lib/firebase";
 import type { Lead } from "../types";
+import { APPROACH_DOC, DEFAULT_APPROACH } from "../data/approach";
 
 const auth = getAuth(app);
 
@@ -124,8 +125,18 @@ export function useAdmin() {
   const updateLeadStatus = (id: string, next: Lead["status"]) =>
     runAdminAction("Update lead", () => updateDoc(doc(db, "leads", id), { status: next }), ["UPDATE", "Leads", `LEAD_${id}`]);
 
+  // Writes the default /approach sections to Firestore once; never overwrites an existing page.
+  const seedApproachPage = async () => {
+    const ref = doc(db, APPROACH_DOC.collection, APPROACH_DOC.id);
+    if ((await getDoc(ref)).exists()) {
+      alert("The Our approach page already exists in Firestore. Nothing was changed.");
+      return;
+    }
+    await runAdminAction("Seed approach page", () => setDoc(ref, DEFAULT_APPROACH), ["CREATE", "SitePages", "PAGE_approach"]);
+  };
+
   return {
     user, authLoading, isAdmin, adminChecked, handleLogin, handleLogout,
-    leads, contactForms, deleteContactForm, deleteLead, updateLeadStatus,
+    leads, contactForms, deleteContactForm, deleteLead, updateLeadStatus, seedApproachPage,
   };
 }

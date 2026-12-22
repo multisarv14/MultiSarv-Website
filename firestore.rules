@@ -140,6 +140,13 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // CMS pages (e.g. sitePages/approach): published pages are public; drafts and writes are admin-only
+    match /sitePages/{pageId} {
+      allow read: if isValidId(pageId) && (resource.data.published == true || isAdmin());
+      allow create, update: if isAdmin() && isValidId(pageId) && incoming().sections is list && incoming().sections.size() <= 30;
+      allow delete: if isAdmin();
+    }
+
     // Contact Forms
     match /contactForms/{docId} {
       allow create: if isValidId(docId) && isValidContactForm(incoming());
