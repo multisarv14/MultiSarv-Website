@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight, Globe, Smartphone, Cloud, Bot, Database, BarChart3, Users,
+  ArrowRight, Globe, Smartphone, Cloud, Bot, BarChart3, Users,
   Search, PenTool, Hammer, Rocket, LifeBuoy, Home, Car, UtensilsCrossed, Landmark, GraduationCap, HeartPulse, ShoppingBag
 } from "lucide-react";
 
@@ -15,7 +15,6 @@ const CAPABILITIES = [
   { title: "Mobile Apps", desc: "Android and iOS apps that work reliably, even on weak connections.", icon: Smartphone, to: "/services/mobile-apps" },
   { title: "Cloud", desc: "Scalable cloud hosting with backups, monitoring and access control.", icon: Cloud, to: "/services/cloud-solutions" },
   { title: "AI", desc: "Practical AI features such as smart search and assistants for your workflows.", icon: Bot, to: "/services/ai-integrate" },
-  { title: "ERP", desc: "Sales, operations, billing and HR systems built around how you work.", icon: Database, to: "/services/biz-auto" },
 ];
 
 const PROCESS = [
@@ -147,7 +146,7 @@ export default function HomePage() {
       <section className="py-16 sm:py-20 bg-white dark:bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading kicker="Capabilities" title="End-to-end technology capabilities" intro="Everything needed to take a business idea from concept to a live, supported system." />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {CAPABILITIES.map(({ title, desc, icon: Icon, to }) => (
               <Link key={title} to={to} className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-400 hover:shadow-md transition-all block">
                 <div className="p-3 bg-blue-50 dark:bg-sky-950/40 text-blue-700 dark:text-cyan-400 rounded-xl w-fit">

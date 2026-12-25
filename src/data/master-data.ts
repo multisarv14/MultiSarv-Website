@@ -16,7 +16,7 @@ export const ALL_PRODUCTS: ProductDetails[] = [
   {
     id: "realtysarv",
     name: "RealtySarv",
-    tagline: "Modern Real Estate & Broker Network ERP",
+    tagline: "Modern Real Estate & Broker Network",
     description: "Streamline real estate sales pipelines, broker schedules, property catalogs, and client interactions in a single, high-performance platform.",
     icon: "Building",
     logoUrl: logoRealtySarv,
@@ -46,7 +46,7 @@ export const ALL_PRODUCTS: ProductDetails[] = [
     description: "An all-in-one platform for member registration, maintenance billing, gatekeeper logs, financial ledger audits, notices, and unified resident communications. Official Android App going live on Google Play Store soon!",
     icon: "Shield",
     logoUrl: logoSocietySarv,
-    badge: "ERP • Mobile App",
+    badge: "Mobile App",
     features: [
       "Member registration with role-based access (Chairman, Secretary, Resident)",
       "Flat billing configuration — set rates per 1BHK, 2BHK, 3BHK etc.",
@@ -89,7 +89,7 @@ export const ALL_PRODUCTS: ProductDetails[] = [
       starter: "₹0 / Free Starter",
       standard: "₹2,999 / mo",
       enterprise: "₹7,999 / mo",
-      support: "HR Manager training + custom ERP sync"
+      support: "HR Manager training + custom sync"
     }
   },
   {
@@ -121,7 +121,7 @@ export const ALL_PRODUCTS: ProductDetails[] = [
   {
     id: "edusarv",
     name: "EduSarv",
-    tagline: "School ERP, Fee Counters & Live School Bus Tracker",
+    tagline: "School Fee Counters & Live School Bus Tracker",
     description: "Manage student admissions, fee collections, online exams, report cards, class timetables, and live GPS school bus tracking for parents.",
     icon: "Award",
     logoUrl: logoEduSarv,
