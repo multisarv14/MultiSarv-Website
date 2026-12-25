@@ -29,7 +29,7 @@ function TermsModal({ onClose }: { onClose: () => void }) {
           </p>
           {[
             { title: "1. Acceptance of Terms", body: "By accessing our services, you acknowledge that you have read, understood, and agreed to these Terms of Use." },
-            { title: "2. Services", body: "MultiSarv provides software products, SaaS platforms, mobile applications, websites, AI-powered solutions, CRM systems, and related technology services." },
+            { title: "2. Services", body: "MultiSarv provides software products, SaaS platforms, mobile applications, websites, AI-powered solutions, and related technology services." },
             { title: "3. User Responsibilities", body: "Users agree to provide accurate information, maintain confidentiality of account credentials, use services lawfully, not attempt unauthorized access, not distribute malware, and not misuse AI-generated outputs." },
             { title: "4. Intellectual Property", body: "All content, software, logos, trademarks, designs, source code, and materials belong to MultiSarv unless otherwise stated." },
             { title: "5. AI Services Disclaimer", body: "AI-generated content may contain inaccuracies. Users should independently verify critical information before making decisions." },

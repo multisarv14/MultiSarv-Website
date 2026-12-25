@@ -63,6 +63,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:id" element={<ServiceDetailPage />} />
+            <Route path="/services/crm-custom" element={<Navigate to="/services" replace />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/work" element={<Navigate to="/" replace />} />
             <Route path="/industries/*" element={<Navigate to="/" replace />} />

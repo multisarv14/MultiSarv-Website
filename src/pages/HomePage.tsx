@@ -15,7 +15,7 @@ const CAPABILITIES = [
   { title: "Mobile Apps", desc: "Android and iOS apps that work reliably, even on weak connections.", icon: Smartphone, to: "/services/mobile-apps" },
   { title: "Cloud", desc: "Scalable cloud hosting with backups, monitoring and access control.", icon: Cloud, to: "/services/cloud-solutions" },
   { title: "AI", desc: "Practical AI features such as smart search and assistants for your workflows.", icon: Bot, to: "/services/ai-integrate" },
-  { title: "CRM and ERP", desc: "Sales, operations, billing and HR systems built around how you work.", icon: Database, to: "/services/crm-custom" },
+  { title: "ERP", desc: "Sales, operations, billing and HR systems built around how you work.", icon: Database, to: "/services/biz-auto" },
 ];
 
 const PROCESS = [

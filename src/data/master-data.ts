@@ -16,11 +16,11 @@ export const ALL_PRODUCTS: ProductDetails[] = [
   {
     id: "realtysarv",
     name: "RealtySarv",
-    tagline: "Modern Real Estate CRM & Broker Network ERP",
+    tagline: "Modern Real Estate & Broker Network ERP",
     description: "Streamline real estate sales pipelines, broker schedules, property catalogs, and client interactions in a single, high-performance platform.",
     icon: "Building",
     logoUrl: logoRealtySarv,
-    badge: "Hot • CRM",
+    badge: "Hot",
     features: [
       "Custom project catalog mapping layouts",
       "Interactive broker aggregation coordinate lists",

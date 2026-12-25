@@ -13,6 +13,7 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "redirects": [
+      { "source": "/services/crm-custom", "destination": "/services", "type": 301 },
       { "source": "/sarvai", "destination": "/contact", "type": 301 },
       { "source": "/sandbox", "destination": "/contact", "type": 301 },
       { "source": "/products", "destination": "/", "type": 301 },

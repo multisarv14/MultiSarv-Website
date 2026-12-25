@@ -78,8 +78,8 @@ export function safeHref(v: unknown, allowMail = true): string | null {
   return null;
 }
 
-// Products must never show in the public menus or footer.
-const FORBIDDEN_PATH = /^\/(products?|pricing|case-studies)(\/|$)/i;
+// Products and removed services must never show in the public menus or footer.
+const FORBIDDEN_PATH = /^\/(products?|pricing|case-studies|services\/crm-custom)(\/|$)/i;
 
 function link(v: any, allowMail = true): NavLink | null {
   const label = str(v?.label, 80);

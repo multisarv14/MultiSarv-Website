@@ -18,14 +18,6 @@ export const SERVICES: ServiceDetail[] = [
     techStack: ["Flutter", "Dart", "Firebase Cloud Messaging"]
   },
   {
-    id: "crm-custom",
-    name: "CRM Development",
-    shortDesc: "Customer and sales tracking tailored to the way your team actually works.",
-    icon: "Layers",
-    features: ["Integration with other tools", "Sales and performance dashboards", "Instant alerts for new enquiries"],
-    techStack: ["Tailwind", "REST API", "Cloud Functions"]
-  },
-  {
     id: "ai-integrate",
     name: "AI Integration",
     shortDesc: "Add practical AI features, such as document search and smart assistants, to your existing workflows.",
