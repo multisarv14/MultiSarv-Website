@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Shield, X } from "lucide-react";
+import { Mail, MapPin, Phone, Shield, X } from "lucide-react";
 import logoMultiSarv from "../../assets/images/logo-multisarv.webp";
 import { useSiteConfig } from "../../hooks/useSiteConfig";
 import { openConsentPreferences } from "../../lib/consent";
 import SmartLink from "../SmartLink";
-import CompanyDetails from "../CompanyDetails";
 
 // Terms modal embedded in footer
 function TermsModal({ onClose }: { onClose: () => void }) {
@@ -70,7 +69,7 @@ export default function Footer() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
 
             {/* Brand */}
-            <div className="space-y-4 sm:col-span-2 lg:col-span-6">
+            <div className="space-y-4 sm:col-span-2 lg:col-span-4">
               <div className="flex items-center gap-3">
                 <img src={cfg.logoUrl ?? logoMultiSarv} alt="" width={64} height={64} loading="lazy" className="w-16 h-16 rounded-xl object-cover bg-white" />
                 <span className="font-display font-bold text-white text-2xl">{cfg.siteName}</span>
@@ -98,10 +97,19 @@ export default function Footer() {
               </div>
             ))}
 
-            {/* Legal company and contact details, full width below the columns */}
-            <div className="sm:col-span-2 lg:col-span-12 min-w-0 pt-8 border-t border-slate-800">
+            {/* Contact */}
+            <div className="lg:col-span-2 min-w-0">
               <h4 className="font-mono text-xs uppercase font-bold text-white tracking-widest mb-4">Contact</h4>
-              <CompanyDetails />
+              <ul className="space-y-3 text-sm text-slate-300">
+                <li className="flex items-start gap-2"><Mail className="w-4 h-4 mt-0.5 shrink-0 text-slate-300" aria-hidden="true" /><a href={`mailto:${cfg.email}`} className="hover:text-cyan-400 break-all">{cfg.email}</a></li>
+                {cfg.phone && (
+                  <li className="flex items-start gap-2"><Phone className="w-4 h-4 mt-0.5 shrink-0 text-slate-300" aria-hidden="true" /><a href={`tel:${cfg.phone.replace(/[^\d+]/g, "")}`} className="hover:text-cyan-400 break-words">{cfg.phone}</a></li>
+                )}
+                <li className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-slate-300" aria-hidden="true" />
+                  <address className="not-italic leading-relaxed">{cfg.address}</address>
+                </li>
+              </ul>
             </div>
 
           </div>
@@ -120,6 +128,9 @@ export default function Footer() {
               </button>
               <Link to="/privacy" className="hover:underline cursor-pointer">
                 Privacy & Cookies Policies
+              </Link>
+              <Link to="/company" className="hover:underline cursor-pointer">
+                Company Information
               </Link>
               <button type="button" onClick={openConsentPreferences} className="hover:underline cursor-pointer">
                 Cookie settings

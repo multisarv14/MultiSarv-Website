@@ -1,8 +1,8 @@
 import React from "react";
 import { ADDRESS_LINES } from "../seo";
 
-// Legal company details, shown in the footer and on the Contact page. The text is
-// fixed on purpose (not read from siteSettings). Both places have a dark background.
+// Legal company details, shown on the /company page. The text is fixed on purpose
+// (not read from siteSettings). Styled for a dark background.
 export default function CompanyDetails() {
   return (
     <address className="not-italic text-sm text-slate-300 leading-relaxed space-y-2 break-words">

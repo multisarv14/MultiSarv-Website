@@ -17,6 +17,7 @@ const InvestorsPage = lazy(() => import("./pages/InvestorsPage"));
 const BlogDetailPage = lazy(() => import("./pages/BlogDetailPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
 const PrivacyPage = lazy(() => import("./pages/PrivacyPage"));
+const CompanyPage = lazy(() => import("./pages/CompanyPage"));
 const AdminPage = lazy(() => import("./pages/AdminPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
@@ -74,6 +75,7 @@ export default function App() {
             <Route path="/pricing" element={<Navigate to="/" replace />} />
             <Route path="/case-studies" element={<Navigate to="/" replace />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/company" element={<CompanyPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/privacy/:id" element={<PrivacyPage />} />
             <Route path="/admin" element={<AdminPage />} />

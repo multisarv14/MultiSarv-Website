@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Send, Mail, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
+import { Send, Mail, MapPin, CheckCircle, AlertCircle, RefreshCw } from "lucide-react";
 import { useSEO } from "../hooks/useSEO";
-import { PAGE_META } from "../seo";
-import CompanyDetails from "../components/CompanyDetails";
+import { PAGE_META, ADDRESS_LINES } from "../seo";
 
 export default function ContactPage() {
   useSEO(PAGE_META["/contact"]);
@@ -140,7 +139,21 @@ export default function ContactPage() {
               <Mail className="w-5 h-5 text-orange-400" />
               <span>Reach us directly</span>
             </div>
-            <CompanyDetails />
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <span className="text-xs font-mono text-slate-300 uppercase block font-bold">EMAIL</span>
+                <a href="mailto:contact@multisarv.com" className="text-sm font-semibold text-white hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                  <Mail className="w-4 h-4 text-slate-300" /><span>contact@multisarv.com</span>
+                </a>
+              </div>
+              <div className="space-y-1">
+                <span className="text-xs font-mono text-slate-300 uppercase block font-bold">OFFICE</span>
+                <div className="text-sm text-slate-200 leading-relaxed flex items-start gap-1.5 font-sans">
+                  <MapPin className="w-4 h-4 text-slate-300 mt-0.5 flex-shrink-0" />
+                  <address className="not-italic">{ADDRESS_LINES.join(", ")}</address>
+                </div>
+              </div>
+            </div>
           </div>
           <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-6 rounded-3xl space-y-4 font-sans">
             <h2 className="font-display font-semibold text-sm text-slate-950 dark:text-white">FAQ</h2>
