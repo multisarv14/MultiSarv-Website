@@ -8,7 +8,7 @@ export const DEFAULT_TITLE = `${SITE_NAME} | ${TAGLINE}`;
 export const DEFAULT_DESCRIPTION =
   "MultiSarv builds custom software, mobile apps and cloud solutions for businesses in India. Based in Pune, Maharashtra.";
 
-// Registered office. Keep in sync with the JSON-LD block in index.html.
+// Office (the registered office is in components/CompanyDetails.tsx). Keep in sync with the JSON-LD block in index.html.
 export const ADDRESS_LINES = [
   "3rd Floor, Above Rohit Coffee",
   "182 Kasba Peth, Near Shanivarwada",
