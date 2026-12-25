@@ -17,7 +17,7 @@ function TermsModal({ onClose }: { onClose: () => void }) {
               <Shield className="w-5 h-5 text-blue-500" />
               <span>Terms of Use – MultiSarv</span>
             </h3>
-            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Effective Date: June 2026</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Effective Date: 26 December 2026</p>
           </div>
           <button onClick={onClose} aria-label="Close" className="p-1.5 hover:bg-slate-100 dark:hover:bg-slate-800/80 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer">
             <X className="w-5 h-5" />
@@ -25,7 +25,7 @@ function TermsModal({ onClose }: { onClose: () => void }) {
         </div>
         <div className="flex-grow p-5 sm:p-6 overflow-y-auto text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-4 leading-relaxed font-sans">
           <p className="font-medium text-slate-800 dark:text-slate-100 bg-slate-50 dark:bg-slate-950 p-3 rounded-lg border border-slate-100 dark:border-slate-800">
-            Welcome to MultiSarv. By accessing or using our website, applications, products, and services, you agree to comply with these Terms of Use.
+            Welcome to MultiSarv Technologies Private Limited ("MultiSarv"). By accessing or using our website, applications, products, and services, you agree to comply with these Terms of Use.
           </p>
           {[
             { title: "1. Acceptance of Terms", body: "By accessing our services, you acknowledge that you have read, understood, and agreed to these Terms of Use." },
@@ -39,7 +39,18 @@ function TermsModal({ onClose }: { onClose: () => void }) {
             { title: "9. Limitation of Liability", body: "MultiSarv shall not be liable for indirect, incidental, or consequential damages arising from service usage." },
             { title: "10. Termination", body: "We reserve the right to suspend or terminate accounts violating these terms." },
             { title: "11. Governing Law", body: "These terms shall be governed by the laws of India." },
-            { title: "12. Contact", body: "Email: support@multisarv.com" },
+            {
+              title: "12. Contact / Grievance",
+              body: (
+                <>
+                  Email: support@multisarv.com
+                  <br />
+                  Grievance Contact: Mukesh Bhandarge, <a href="mailto:contact@multisarv.com" className="underline">contact@multisarv.com</a>
+                  <br />
+                  <Link to="/company" onClick={onClose} className="underline">Company Information</Link>
+                </>
+              ),
+            },
           ].map((s, i) => (
             <div key={i} className="space-y-1">
               <h4 className="font-bold text-slate-900 dark:text-white">{s.title}</h4>

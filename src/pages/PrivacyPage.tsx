@@ -35,10 +35,10 @@ export default function PrivacyPage() {
             {selectedProduct ? `${selectedProduct.name} — Privacy Policy` : "Privacy & Cookies Policies"}
           </h1>
           <p className="max-w-lg mx-auto text-sm text-slate-500 dark:text-slate-400">
-            MultiSarv respects your privacy and is committed to protecting your personal data in accordance with modern digital protection standards.
+            {id ? "MultiSarv" : 'MultiSarv Technologies Private Limited ("MultiSarv")'} respects your privacy and is committed to protecting your personal data in accordance with modern digital protection standards.
           </p>
           <p className="text-xs text-slate-400 dark:text-slate-500">
-            Effective Date: {privacyInfo?.effectiveDate || "June 2026"}
+            Effective Date: {id ? privacyInfo?.effectiveDate || "June 2026" : "26 December 2026"}
             {privacyInfo?.lastUpdated && ` · Last Updated: ${privacyInfo.lastUpdated}`}
           </p>
         </div>
@@ -182,21 +182,21 @@ export default function PrivacyPage() {
               <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-100/50 dark:border-slate-800">
                 <span className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm block mb-1.5">Technical Data</span>
                 <ul className="space-y-1 text-xs list-disc pl-4 text-slate-500 dark:text-slate-400">
-                  <li>Browser Metadata & Agents</li>
-                  <li>Device Identifiers & Models</li>
-                  <li>IP Address Location Ranges</li>
-                  <li>Operating System Specifications</li>
-                  <li>Application Usage Logs</li>
+                  <li>Browser type and version</li>
+                  <li>Device ID and model</li>
+                  <li>Approximate location based on IP address</li>
+                  <li>Operating system and version</li>
+                  <li>Records of how you use our apps</li>
                 </ul>
               </div>
 
               <div className="p-4 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-100/50 dark:border-slate-800">
-                <span className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm block mb-1.5">Firestore Records</span>
+                <span className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm block mb-1.5">Account & Form Data</span>
                 <ul className="space-y-1 text-xs list-disc pl-4 text-slate-500 dark:text-slate-400">
-                  <li>Secure Authentication Sessions</li>
-                  <li>Database Collections Documents</li>
-                  <li>Public Request Envelopes</li>
-                  <li>Platform Preference Fields</li>
+                  <li>Sign-in information</li>
+                  <li>Information saved in our database</li>
+                  <li>Requests you send through our forms</li>
+                  <li>Your settings and preferences</li>
                 </ul>
               </div>
             </div>
@@ -258,7 +258,7 @@ export default function PrivacyPage() {
             <div className="space-y-2">
               <h4 className="font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800/50 pb-1.5">Data Retention & Rights</h4>
               <p className="text-slate-500 leading-relaxed">
-                We retain billing and inquiry details strictly to provide continued support. You have the full right to request data access, correction, or permanent purge by submitting a request to our directors.
+                We retain billing and inquiry details strictly to provide continued support. You have the full right to request data access, correction, or permanent purge by submitting a request to our Grievance Contact (see Contact / Grievance below).
               </p>
             </div>
           </div>
@@ -272,6 +272,13 @@ export default function PrivacyPage() {
                 </span>
               ))}
             </div>
+          </div>
+
+          <div className="space-y-2 pt-2 text-xs sm:text-sm">
+            <h4 className="font-bold text-slate-900 dark:text-white text-base border-b border-slate-100 dark:border-slate-800/50 pb-1.5">Contact / Grievance</h4>
+            <p className="text-slate-600 dark:text-slate-300">Grievance Contact: Mukesh Bhandarge</p>
+            <p className="text-slate-600 dark:text-slate-300">Email: <a href="mailto:contact@multisarv.com" className="underline hover:text-cyan-400">contact@multisarv.com</a></p>
+            <p><Link to="/company" className="underline text-blue-600 dark:text-cyan-400">Company Information</Link></p>
           </div>
 
           <div className="p-6 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-100 dark:border-slate-800 text-center space-y-3">
