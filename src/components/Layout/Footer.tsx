@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone, Shield, X } from "lucide-react";
-import logoMultiSarv from "../../assets/images/logo-multisarv.webp";
+import logoMultiSarv from "../../assets/images/logo-emblem.png";
 import { useSiteConfig } from "../../hooks/useSiteConfig";
 import { openConsentPreferences } from "../../lib/consent";
 import SmartLink from "../SmartLink";

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronDown, Mail, MapPin } from "lucide-react";
-import logoMultiSarv from "../../assets/images/logo-multisarv.webp";
+import logoMultiSarv from "../../assets/images/logo-emblem.png";
 import { useSiteConfig } from "../../hooks/useSiteConfig";
 import SmartLink from "../SmartLink";
 import AnnouncementBar from "../AnnouncementBar";
