@@ -12,7 +12,7 @@ export default function CompanyDetails() {
       <p>Office: {ADDRESS_LINES.join(", ")}</p>
       <p>Phone: <a href="tel:+919545870970" className="hover:text-cyan-400 underline whitespace-nowrap">+91 95458 70970</a></p>
       <p>Email: <a href="mailto:contact@multisarv.com" className="hover:text-cyan-400 underline">contact@multisarv.com</a></p>
-      <p>Grievance Contact: Ramdas Raut</p>
+      <p>Grievance Contact: Mukesh Bhandarge</p>
     </address>
   );
 }
