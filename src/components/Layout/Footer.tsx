@@ -127,7 +127,7 @@ export default function Footer() {
 
           <div className="pt-8 border-t border-slate-800 text-xs text-slate-300 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div>
-              <span>© {new Date().getFullYear()} {cfg.siteName}. All rights reserved.</span>
+              <span>© {new Date().getFullYear()} {cfg.siteName} Technologies Pvt. Ltd. All rights reserved.</span>
             </div>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
               <button
